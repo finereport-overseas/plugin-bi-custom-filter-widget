@@ -1,0 +1,65 @@
+.target-capsule-background {
+  background-color: #afdfda;
+}
+
+.dimension-capsule-background {
+  background-color: #afc6e8;
+}
+
+.target-capsule-helper,
+.target-capsule-helper.bi-helper {
+  background-color: fade(#afdfda, 50);
+
+  border: 1px solid fade(#afdfda, 40);
+  box-shadow: 1px 1px 2px 0 fade(#000000, 10);
+}
+
+.dimension-capsule-helper,
+.dimension-capsule-helper.bi-helper {
+  background-color: fade(#afc6e8, 50);
+
+  border: 1px solid fade(#233658, 40);
+  box-shadow: 1px 1px 2px 0 fade(#000000, 10);
+}
+
+.bi-capsule-border {
+  border-top-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.field-helper-warning {
+  border: 1px solid #e65251;
+  border-top-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.bi-capsule-replace-border {
+  box-sizing: border-box;
+  border: 1px solid fade(#232e40, 40);
+}
+
+.bi-theme-dark {
+  & .target-capsule-background {
+    background-color: #1a393d;
+  }
+
+  & .dimension-capsule-background {
+    background-color: #233658;
+  }
+
+  & .target-capsule-helper,
+  & .target-capsule-helper.bi-helper {
+    color: #ffffff;
+    background-color: fade(#1a393d, 50);
+
+    border: 1px solid fade(#1a393d, 40);
+  }
+
+  .dimension-capsule-helper,
+  .dimension-capsule-helper.bi-helper {
+    color: #ffffff;
+    background-color: fade(#233658, 50);
+
+    border: 1px solid fade(#1a393d, 40);
+  }
+}

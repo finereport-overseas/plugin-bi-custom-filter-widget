@@ -1,0 +1,31 @@
+{
+  "extends": "./node_modules/@fui/typescript-configs/library.json",
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "target": "ES3",
+    "sourceMap": true,
+    "strict": false,
+    "baseUrl": ".",
+    "outDir": "bin",
+    "importHelpers": true,
+    "noEmitHelpers": false,
+    "strictNullChecks": true,
+    "downlevelIteration": true,
+    "paths": {
+      "@core": ["./src/core"],
+    },
+    "jsx": "react",
+    "plugins": [
+      { "transform": "typescript-transform-paths" },
+      { "transform": "typescript-transform-paths", "afterDeclarations": true }
+    ]
+  },
+  "include": [
+    "src/*.ts",
+    "src/*.tsx",
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "src/**/*.js",
+    "types",
+  ]
+}
