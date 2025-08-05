@@ -1,4 +1,3 @@
-import { isNull } from "@fui/core";
 import { model, Model } from '../../../../../../core';
 import { CalculationUtils } from '../../../../utils';
 
@@ -11,7 +10,7 @@ export class DimensionStringModel extends Model {
 
         return {
             filterType,
-            filterValue: isNull(filterValue) ? CalculationUtils.getDefaultFilterValue(filterType) : filterValue,
+            filterValue: BI.isNull(filterValue) ? CalculationUtils.getDefaultFilterValue(filterType) : filterValue,
         };
     }
 

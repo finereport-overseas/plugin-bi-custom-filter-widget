@@ -1,16 +1,7 @@
 import { shortcut, store } from '../../core';
 import { ControlFilterModel } from './control.filter.model';
-import {
-    bind,
-    isUndefined,
-    Selection,
-    isNotEmptyArray,
-    size,
-    first,
-    Models,
-} from '@fui/core';
+
 import { createControlWidgetItemsByData } from '../control/utils';
-import { CalculationUtils } from '../control/utils';
 import { setCssScale, setTransformScale } from '../control/utils';
 
 export interface ControlStringSingleProps {
@@ -25,14 +16,14 @@ export interface ControlStringSingleProps {
 @shortcut()
 @store(ControlFilterModel)
 export class ControlStringSingle extends BI.Widget {
-    static xtype = 'bi.string_control.single';
+    static xtype = 'bi.custom.string_control.single.customfilterstring';
 
     static EVENT = {
         EVENT_CHANGE: 'EVENT_CHANGE',
     };
 
     props: ControlStringSingleProps = {
-        baseCls: 'bi-string-control-single',
+        baseCls: 'bi-string-control-single11111222',
         $testId: 'bi-string-control-single',
         height: 24,
         isPreviewMode: false, // 是否是预览
@@ -42,7 +33,7 @@ export class ControlStringSingle extends BI.Widget {
     model: ControlFilterModel['model'];
     store: ControlFilterModel['store'];
 
-    private combo: BI.SingleSelectInsertCombo;
+    private combo: any;
     private errorPane: any;
 
     watch = {
@@ -53,6 +44,7 @@ export class ControlStringSingle extends BI.Widget {
     };
 
     mounted() {
+        console.log('hello world1234')
         this.setValue(
             this.model.widgetHelper?.getResultWidgetValue(true, this.model.value) ??
                 this.model.value
@@ -74,8 +66,8 @@ export class ControlStringSingle extends BI.Widget {
                             type: BI.SingleSelectInsertCombo.xtype,
                             container: `#${this.model.templateHelper.getId()}`,
                             popup: {
-                                cls: 'bi-control-widget-popup bi-use-css-scale',
-                                _store: () => Models.getModel('bi.model.use_css_scale'),
+                                cls: 'bi-control-widget-popup11 bi-use-css-scale',
+                                _store: () => BI.Models.getModel('bi.model.use_css_scale'),
                             },
                             masker: {
                                 container: `#${this.model.templateHelper.getId()}`,
@@ -86,7 +78,7 @@ export class ControlStringSingle extends BI.Widget {
                             value: this.deAssertValue(
                                 this.model.widgetHelper?.getResultWidgetValue(true, this.model.value)
                             ),
-                            itemsCreator: bind(this._itemsCreator, this),
+                            itemsCreator: BI.bind(this._itemsCreator, this),
                             text: BI.i18nText('BI-Basic_Unrestricted'),
                             width,
                             height,
@@ -101,13 +93,13 @@ export class ControlStringSingle extends BI.Widget {
                             },
                             listeners: [
                                 {
-                                    eventName: BI.SingleSelectInsertCombo.EVENT_BEFORE_POPUPVIEW,
+                                    eventName: 'EVENT_BEFORE_POPUPVIEW',
                                     action: () => {
                                         isPreviewMode && this.setScale(this.combo.getPopup());
                                     },
                                 },
                                 {
-                                    eventName: BI.SingleSelectInsertCombo.EVENT_START,
+                                    eventName: 'EVENT_START',
                                     action: () => {
                                         isPreviewMode &&
                                             this.setScale(
@@ -118,7 +110,7 @@ export class ControlStringSingle extends BI.Widget {
                                 {
                                     eventName: BI.MultiSelectInsertCombo.EVENT_CONFIRM,
                                     action: () =>
-                                        this.fireEvent(BI.ControlStringSingle.EVENT.EVENT_CHANGE, this.getValue()),
+                                        this.fireEvent('EVENT_CHANGE', this.getValue()),
                                 },
                             ],
                             valueFormatter: (v: string) => {
@@ -160,9 +152,9 @@ export class ControlStringSingle extends BI.Widget {
     getValue() {
         const val = this.combo.getValue();
 
-        if (isUndefined(val)) {
+        if (BI.isUndefined(val)) {
             return {
-                type: Selection.Multi,
+                type: BI.Selection.Multi,
                 value: [],
                 assist: [],
             };
@@ -170,7 +162,7 @@ export class ControlStringSingle extends BI.Widget {
 
         return {
             // 转成多选的结构
-            type: Selection.Multi,
+            type: BI.Selection.Multi,
             value: [val],
             assist: [val],
         };
@@ -181,19 +173,22 @@ export class ControlStringSingle extends BI.Widget {
     }
 
     _itemsCreator(options: { type: number }, callback: Function) {
-        if (this.model.useCustom && isNotEmptyArray(this.model.customValue)) {
+        console.log('hello', this.model);
+
+        if (this.model?.useCustom && BI.isNotEmptyArray(this.model?.customValue)) {
             // 使用自定义值列表时
             callback({
-                items: this.createItemsByData(this.model.customValue, options, true),
+                items: this.createItemsByData(this.model?.customValue, options, true),
             });
-        } else if (size(this.model.dimensions) === 0) {
+        } else if (BI.size(this.model?.dimensions) === 0) {
             callback([]);
         } else {
-            CalculationUtils.getControlWidgetDataByWidgetConfig(
-                this.model.widgetConfig,
+            console.log('hello data')
+            BI.Utils.getControlWidgetDataByWidgetConfig(
+                this.model?.widgetConfig,
                 (res: any) => {
                     const { data = { value: [], hasNext: false }, errorCode } = res;
-
+                    console.log('data11@@', data, res);
                     if (errorCode === BI.BICst.ErrorCode.STRING_SEARCH_OUT_OF_LIMIT) {
                         callback({
                             tipText: BI.i18nText('BI-Design_Search_Result_More_Than_10000'),
@@ -242,6 +237,7 @@ export class ControlStringSingle extends BI.Widget {
     }
 
     private createItemsByData(valueArray: string[], options: Obj, isCustomValue = false) {
+        console.log('valurArray', valueArray, options, isCustomValue);
         return createControlWidgetItemsByData(
             valueArray,
             options.keywords || [],
@@ -253,6 +249,6 @@ export class ControlStringSingle extends BI.Widget {
     private deAssertValue(v?: Obj) {
         const value = v || {};
 
-        return first(value.value);
+        return BI.first(value.value);
     }
 }

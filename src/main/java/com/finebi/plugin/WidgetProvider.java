@@ -10,15 +10,16 @@ public class WidgetProvider extends AbstractCustomWidgetProvider {
      */
     @Override
     public String getName() {
-        return "自定义组件demo";
+        return "自定义过滤组件demo";
     }
 
     /**
-     * 自定义图表类型
+     * 自定义过滤组件类型
      */
     @Override
     public String getType() {
-        return "filter-widget";
+        // 这里，我们使用customfilterstring代表自定义文本过滤组件，使用customfilterdate代表自定义过滤日期。
+        return "bi.custom.string_control.single.customfilterstring";
     }
 
     /**

@@ -1,17 +1,4 @@
-import {
-    isNotEmptyArray,
-    size,
-    map,
-    ButtonGroup,
-    each,
-    some,
-    remove,
-    isEmptyArray,
-    last,
-    isNull,
-    deepClone,
-    isNotNull,
-} from '@fui/core';
+
 import { model, Model } from '../../../core/index';
 import { addDimensions4Control } from '../utils';
 import { DimensionItem } from '../pane/dimensionitem/dimensionitem'; // TODO Claire 整理一下把字段相关移到该文件夹内
@@ -40,8 +27,8 @@ export class ControlFilterModel extends Model {
     created() {
         this.model.parameterRegionOpen =
             this.model.useParameter &&
-            isNotEmptyArray(this.model.parameterValue) &&
-            isNotEmptyArray(this.model.parameterFields);
+            BI.isNotEmptyArray(this.model.parameterValue) &&
+            BI.isNotEmptyArray(this.model.parameterFields);
     }
 
     context = [
@@ -74,7 +61,7 @@ export class ControlFilterModel extends Model {
 
         dimensionItems: {
             handler: () => {
-                if (size(this.model.dimensionItems) === 0 && size(this.model.parameterFields) !== 0) {
+                if (BI.size(this.model.dimensionItems) === 0 && BI.size(this.model.parameterFields) !== 0) {
                     this.clearParameterFields();
                 }
             },
@@ -90,7 +77,7 @@ export class ControlFilterModel extends Model {
         viewRegion: () => this.model.view[BI.BICst.REGION.DIMENSION1],
 
         dimensionItems: () =>
-            map(this.model.viewRegion, (_, dId) => (
+            BI.map(this.model.viewRegion, (_, dId) => (
                 // VirtualGroup的item需要有key值
                 <DimensionItem
                     dId={dId}
@@ -114,10 +101,10 @@ export class ControlFilterModel extends Model {
                     return false;
             }
 
-            return this.model.useParameter && isNotEmptyArray(this.model.parameterValue);
+            return this.model.useParameter && BI.isNotEmptyArray(this.model.parameterValue);
         },
 
-        paramAvailable: (): boolean => isNotEmptyArray(this.model.dimensionItems),
+        paramAvailable: (): boolean => BI.isNotEmptyArray(this.model.dimensionItems),
 
         paramItems: () => map(this.model.parameterFields, (_index, paramField) => {
                 const { fieldId } = paramField;
@@ -177,13 +164,13 @@ export class ControlFilterModel extends Model {
                 case BI.BICst.DESIGN.WIDGET.NUMBER:
                 case BI.BICst.DESIGN.WIDGET.INTERVAL_SLIDER:
                 case BI.BICst.DESIGN.WIDGET.TIME_GROUP:
-                    return ButtonGroup.CHOOSE_TYPE_MULTI;
+                    return BI.ButtonGroup.CHOOSE_TYPE_MULTI;
                 case BI.BICst.DESIGN.WIDGET.NUMBER_DROP_DOWN:
                 case BI.BICst.DESIGN.WIDGET.STRING:
                 case BI.BICst.DESIGN.WIDGET.STRING_LIST:
                 case BI.BICst.DESIGN.WIDGET.STRING_GROUP:
                 default:
-                    return this.model.useParameter ? ButtonGroup.CHOOSE_TYPE_SINGLE : ButtonGroup.CHOOSE_TYPE_MULTI;
+                    return this.model.useParameter ? BI.ButtonGroup.CHOOSE_TYPE_SINGLE : BI.ButtonGroup.CHOOSE_TYPE_MULTI;
             }
         },
 
@@ -202,8 +189,8 @@ export class ControlFilterModel extends Model {
                         return;
                     }
 
-                    const measure = deepClone(m);
-                    const overwrite = some(originalFields, (_, oField) => {
+                    const measure = BI.deepClone(m);
+                    const overwrite = BI.some(originalFields, (_, oField) => {
                         if (measure.id === oField.id) {
                             // 原始字段取原始类型
                             return true;
@@ -231,9 +218,9 @@ export class ControlFilterModel extends Model {
             const map: KeyMap<Obj> = {};
             const constant = SupportCreateCalculateFieldTypeConstant;
 
-            each(this.model.allFields, (_, field: any) => {
+            BI.each(this.model.allFields, (_, field: any) => {
                 const { id } = field;
-                some(constant, (_i, it) => {
+                BI.some(constant, (_i, it) => {
                     if (field.type === it.type) {
                         map[id] = {
                             type: it.calType,
@@ -275,8 +262,8 @@ export class ControlFilterModel extends Model {
 
         deleteDimensionByDId: (dId: string) => {
             Fix.del(this.model.dimensions, dId);
-            remove(this.model.viewRegion, dId);
-            if (isEmptyArray(this.model.viewRegion)) {
+            BI.remove(this.model.viewRegion, dId);
+            if (BI.isEmptyArray(this.model.viewRegion)) {
                 this.clearValue();
                 // 清空字段时默认值还原为当前值
                 this.model.originDefaultValue = OriginDefaultValue.currentValue;
@@ -296,7 +283,7 @@ export class ControlFilterModel extends Model {
         },
 
         addToParameterFields: (fields: any) => {
-            const field = last(fields);
+            const field = BI.last(fields);
 
             this.model.parameterFields.splice(0, 1, {
                 fieldId: field.id,
@@ -305,21 +292,21 @@ export class ControlFilterModel extends Model {
 
         addToRegion: (fields: any, index: number, _isDimRegion: boolean) => {
             const dims = addDimensions4Control(fields, this.model.templateHelper);
-            if (isEmptyArray(this.model.viewRegion)) {
+            if (BI.isEmptyArray(this.model.viewRegion)) {
                 // 从空到第一个字段默认值还原为当前值
                 this.model.originDefaultValue = OriginDefaultValue.currentValue;
             }
-            if (this.model.chooseType === ButtonGroup.CHOOSE_TYPE_SINGLE) {
-                const dim: { id: string } = last(dims);
+            if (this.model.chooseType === BI.ButtonGroup.CHOOSE_TYPE_SINGLE) {
+                const dim: { id: string } = BI.last(dims);
                 this.model.view[BI.BICst.REGION.DIMENSION1] = [dim.id];
-                each(this.model.dimensions, dId => {
+                BI.each(this.model.dimensions, dId => {
                     Fix.del(this.model.dimensions, dId);
                 });
                 this.model.dimensions = Fix.set(this.model.dimensions, dim.id, dim);
             } else {
-                const idx = isNull(index) ? size(this.model.dimensions) : index;
+                const idx = BI.isNull(index) ? BI.size(this.model.dimensions) : index;
 
-                each(dims, (i, dim: { id: string }) => {
+                BI.each(dims, (i, dim: { id: string }) => {
                     this.model.view[BI.BICst.REGION.DIMENSION1].splice(idx + i, 0, dim.id);
                     this.model.dimensions = Fix.set(this.model.dimensions, dim.id, dim);
                 });
@@ -329,7 +316,7 @@ export class ControlFilterModel extends Model {
 
         setWidgetValue: (v: Obj, currentTimeTagId?: string) => {
             this.model.value = v;
-            isNotNull(currentTimeTagId) && (this.model.currentTimeTagId = currentTimeTagId);
+            BI.isNotNull(currentTimeTagId) && (this.model.currentTimeTagId = currentTimeTagId);
         },
 
         changeTitle: (v: { name: string; nameStyleType: number }) => {
@@ -340,14 +327,14 @@ export class ControlFilterModel extends Model {
         checkFormulasValidation: () => {
             const checkFieldIds: string[] = [];
             const setFormulaStates = (fieldId: string, formulaState: number) => {
-                if (isNull(this.model.formulaStates[fieldId])) {
+                if (BI.isNull(this.model.formulaStates[fieldId])) {
                     Fix.set(this.model.formulaStates, fieldId, formulaState);
                 } else {
                     this.model.formulaStates[fieldId] = formulaState;
                 }
             };
 
-            each(this.model.dimensions, (_, dimension) => {
+            BI.each(this.model.dimensions, (_, dimension) => {
                 const { fieldId } = dimension;
                 if (this.model.measurePoolHelper.checkCalculationUnAuth(fieldId)) {
                     setFormulaStates(fieldId, BI.BICst.FIELD_STATE.NO_AUTH);
@@ -358,14 +345,14 @@ export class ControlFilterModel extends Model {
                 }
             });
 
-            isNotEmptyArray(checkFieldIds) &&
+            BI.isNotEmptyArray(checkFieldIds) &&
                 this.model.templateHelper
                     .checkCalculationsValidation(checkFieldIds, {
                         calcTargetMap: this.model.calcTargetMap,
                     })
                     .then((res: { formulaStates: KeyMap<number> }) => {
                         const { formulaStates } = res;
-                        each(formulaStates, (fieldId: string, formulaState: number) => {
+                        BI.each(formulaStates, (fieldId: string, formulaState: number) => {
                             setFormulaStates(fieldId, formulaState);
                         });
                     });

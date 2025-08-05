@@ -1,5 +1,5 @@
 import { shortcut, store } from '../../../../../core';
-import { Filter, AndOrFilterExpander, FilterOperation, AbstractFilterItem } from '@fui/materials';
+
 import { DimensionItemFilterModel, FilterItemValue } from './dimensionitem.filter.model';
 import { DimensionString } from './items/string';
 
@@ -37,7 +37,7 @@ export class DimensionItemFilter extends BI.Widget {
     private model: DimensionItemFilterModel['model'];
     private store: DimensionItemFilterModel['store'];
 
-    private filter: Filter;
+    private filter: any;
 
     render() {
         const { $point, dimension, tableName, templateHelper } = this.options;
@@ -45,16 +45,16 @@ export class DimensionItemFilter extends BI.Widget {
         return (
             <BI.AbsoluteLayout>
                 <el top={0} left={0} right={0} bottom={0}>
-                    <Filter
+                    <BI.Filter
                         $point={$point}
                         items={this.model.conditions}
-                        expander={<AndOrFilterExpander />}
+                        expander={<BI.AndOrFilterExpander />}
                         ref={ref => {
                             this.filter = ref;
                         }}
                         el={
-                            <FilterOperation
-                                selections={[AbstractFilterItem.FILTER_OPERATION_CONDITION]}
+                            <BI.FilterOperation
+                                selections={[BI.AbstractFilterItem.FILTER_OPERATION_CONDITION]}
                                 logic={{
                                     dynamic: false,
                                 }}

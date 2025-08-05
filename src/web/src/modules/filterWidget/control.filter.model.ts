@@ -1,25 +1,7 @@
-import {
-    map,
-    each,
-    find,
-    uniq,
-    concat,
-    size,
-    some,
-    every,
-    deepClone,
-    DynamicDateHelper,
-    getLastDateOfMonth,
-    isNumeric,
-    flatten,
-    getDate,
-    isNotNull,
-    isEmptyString,
-} from '@fui/core';
+
 import { model, Model } from '../../core';
 import { MeasureType } from "../control/contsant";
 import { isTargetNameField } from '../control/utils';
-import { getOriginTableNameById } from '../control/utils';
 
 @model()
 export class ControlFilterModel extends Model {
@@ -59,7 +41,7 @@ export class ControlFilterModel extends Model {
 
     computed: any = {
         titles: () =>
-            map(this.model.view[BI.BICst.REGION.DIMENSION1], (_index, dId) => {
+            BI.map(this.model.view[BI.BICst.REGION.DIMENSION1], (_index, dId) => {
                 const fieldId = this.model.dimensions[dId].fieldId;
 
                 return this.model.templateHelper.getMeasurePoolHelper().getFieldNameById(fieldId);
@@ -72,7 +54,7 @@ export class ControlFilterModel extends Model {
             const measureHelper = measurePoolHelper.getMeasureHelper();
             // 未保存时 dimensions 和 widget 不一样
             let fieldIds: string[] = [];
-            each(this.model.dimensions, (_, dimension) => {
+            BI.each(this.model.dimensions, (_, dimension) => {
                 const { fieldId, sort } = dimension;
 
                 fieldIds = [...fieldIds, fieldId, ...measureHelper.getAllUsedCalTargets(fieldId)];
@@ -86,7 +68,7 @@ export class ControlFilterModel extends Model {
                 }
             });
 
-            const generalQueryWid = find(
+            const generalQueryWid = BI.find(
                 this.model.templateHelper.getWidgets(),
                 (_i, widget) => widget.type === BI.BICst.DESIGN.WIDGET.GENERAL_QUERY
             )?.wId;
@@ -99,11 +81,11 @@ export class ControlFilterModel extends Model {
 
             const measures: any[] = [];
             let generaTableNames: string[] = [];
-            each(uniq(fieldIds), (_i, id) => {
+            BI.each(BI.uniq(fieldIds), (_i, id) => {
                 const measure = measureHelper.getMeasure(id);
 
                 if (
-                    isNotNull(measure) &&
+                    BI.isNotNull(measure) &&
                     (measureHelper.isBusinessModelMeasure(measure) || [MeasureType.NEW].includes(measure.measureType))
                 ) {
                     measures.push(measure);
@@ -114,14 +96,14 @@ export class ControlFilterModel extends Model {
                 if (tableNames) {
                     generaTableNames = generaTableNames.concat(tableNames);
                 } else {
-                    const tableName = isTargetNameField(id) ? '' : getOriginTableNameById(id);
+                    const tableName = isTargetNameField(id) ? '' : BI.Utils.getOriginTableNameById(id);
 
-                    !isEmptyString(tableName) && generaTableNames.push(tableName);
+                    !BI.isEmptyString(tableName) && generaTableNames.push(tableName);
                 }
             });
 
             const tableNames = this.model.selectedTable ?? this.model.widgetHelper?.getWidgetTableName();
-            const relationTableNames = flatten(
+            const relationTableNames = BI.flatten(
                 this.model.templateHelper.getPoolHelper().getRelationModelByTableNames(tableNames)
             );
 
@@ -131,8 +113,8 @@ export class ControlFilterModel extends Model {
                 view: this.model.view,
                 value: this.model.value,
                 type: this.model.type,
-                tableName: uniq(
-                    concat(
+                tableName: BI.uniq(
+                    BI.concat(
                         tableNames,
                         generaTableNames.filter(tableName => relationTableNames.includes(tableName))
                     )
@@ -142,13 +124,13 @@ export class ControlFilterModel extends Model {
         },
 
         disabled: () =>
-            (size(this.model.dimensions) <= 0 && !this.model.useParameter && !this.model.useCustom) ||
+            (BI.size(this.model.dimensions) <= 0 && !this.model.useParameter && !this.model.useCustom) ||
             !this.model.canPreview,
 
         dimensionStates: () => {
             const result: Obj = {};
             this.model.refreshControlState; // BI-104006 收集依赖
-            each(this.model.dimensions, (id, dimension) => {
+            BI.each(this.model.dimensions, (id, dimension) => {
                 result[id] = this.model.templateHelper.getDimensionStateOfControlWidget(
                     this.model.type,
                     dimension.fieldId
@@ -158,10 +140,10 @@ export class ControlFilterModel extends Model {
             return result;
         },
 
-        hasDimError: () => some(this.model.dimensionStates, (_id, state) => state !== BI.BICst.FIELD_STATE.NORMAL),
+        hasDimError: () => BI.some(this.model.dimensionStates, (_id, state) => state !== BI.BICst.FIELD_STATE.NORMAL),
 
         canPreview: () =>
-            every(
+            BI.every(
                 this.model.dimensionStates,
                 (_id, state) => state === BI.BICst.FIELD_STATE.NORMAL || state === BI.BICst.FIELD_STATE.DATA_PREVIEW
             ),
@@ -172,7 +154,7 @@ export class ControlFilterModel extends Model {
             ),
 
         formatDateIntervalValue: () => {
-            const date = deepClone(this.model.dateIntervalValue) || {};
+            const date = BI.deepClone(this.model.dateIntervalValue) || {};
             let startValue = date.start && date.start.value; // 可选区间-开始日期
             let endValue = date.end && date.end.value; // 可选区间-结束日期
             switch (this.model.type) {
@@ -182,7 +164,7 @@ export class ControlFilterModel extends Model {
                             startValue.month = 1;
                             startValue.day = 1;
                         } else {
-                            startValue = DynamicDateHelper.getCalculation(startValue);
+                            startValue = BI.DynamicDateHelper.getCalculation(startValue);
                             startValue.setMonth(0);
                             startValue.setDate(1);
                         }
@@ -192,7 +174,7 @@ export class ControlFilterModel extends Model {
                             endValue.month = 12;
                             endValue.day = 31;
                         } else {
-                            endValue = DynamicDateHelper.getCalculation(endValue);
+                            endValue = BI.DynamicDateHelper.getCalculation(endValue);
                             endValue.setMonth(11);
                             endValue.setDate(31);
                         }
@@ -207,7 +189,7 @@ export class ControlFilterModel extends Model {
                             }
                             startValue.day = 1;
                         } else {
-                            startValue = DynamicDateHelper.getCalculation(startValue);
+                            startValue = BI.DynamicDateHelper.getCalculation(startValue);
                             startValue.setDate(1);
                         }
                     }
@@ -217,11 +199,11 @@ export class ControlFilterModel extends Model {
                                 endValue.month = 12;
                             }
                             const tmpDate = `${endValue.year}-${endValue.month}-01`;
-                            endValue.day = getLastDateOfMonth(
-                                getDate(Date.parse(tmpDate.replace(/-/g, '/')))
+                            endValue.day = BI.getLastDateOfMonth(
+                                BI.getDate(Date.parse(tmpDate.replace(/-/g, '/')))
                             ).getDate();
                         } else {
-                            endValue = getLastDateOfMonth(DynamicDateHelper.getCalculation(endValue));
+                            endValue = BI.getLastDateOfMonth(BI.DynamicDateHelper.getCalculation(endValue));
                         }
                     }
                     break;
@@ -234,7 +216,7 @@ export class ControlFilterModel extends Model {
                             startValue.month = startValue.quarter * 3 - 2;
                             startValue.day = 1;
                         } else {
-                            startValue = DynamicDateHelper.getCalculation(startValue);
+                            startValue = BI.DynamicDateHelper.getCalculation(startValue);
                             startValue.setDate(1);
                         }
                     }
@@ -245,20 +227,20 @@ export class ControlFilterModel extends Model {
                             }
                             endValue.month = endValue.quarter * 3;
                             const tmpDate = `${endValue.year}-${endValue.month}-01`;
-                            endValue.day = getLastDateOfMonth(
-                                getDate(Date.parse(tmpDate.replace(/-/g, '/')))
+                            endValue.day = BI.getLastDateOfMonth(
+                                BI.getDate(Date.parse(tmpDate.replace(/-/g, '/')))
                             ).getDate();
                         } else {
-                            endValue = getLastDateOfMonth(DynamicDateHelper.getCalculation(endValue));
+                            endValue = BI.getLastDateOfMonth(BI.DynamicDateHelper.getCalculation(endValue));
                         }
                     }
                     break;
                 default:
                     if (startValue && date.start.type === BI.BICst.INTERVAL_DATE_TYPE.DYNAMIC) {
-                        startValue = DynamicDateHelper.getCalculation(startValue);
+                        startValue = BI.DynamicDateHelper.getCalculation(startValue);
                     }
                     if (endValue && date.end.type === BI.BICst.INTERVAL_DATE_TYPE.DYNAMIC) {
-                        endValue = DynamicDateHelper.getCalculation(endValue);
+                        endValue = BI.DynamicDateHelper.getCalculation(endValue);
                     }
             }
             if (date.start) {
@@ -278,7 +260,7 @@ export class ControlFilterModel extends Model {
          * @param value 数值
          */
         fixNumber: (value: number, isMax: boolean) => {
-            if (!isNumeric(value)) return value; // 非数字直接返回
+            if (!BI.isNumeric(value)) return value; // 非数字直接返回
 
             const num = parseFloat(value.toString()); // 转成数字
 

@@ -1,4 +1,3 @@
-import { isNotEmptyObject } from "@fui/core";
 import { model, Model } from '../../../../../core';
 import { CommonUtils } from '../../../utils';
 
@@ -28,7 +27,7 @@ export class DimensionItemFilterModel extends Model {
         conditions: () => {
             const filter = Fix.toJSON(this.model.value);
 
-            return CommonUtils.transformConditions2Tree(isNotEmptyObject(filter) ? [filter] : []);
+            return CommonUtils.transformConditions2Tree(BI.isNotEmptyObject(filter) ? [filter] : []);
         },
     };
 

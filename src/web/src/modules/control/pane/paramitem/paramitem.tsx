@@ -28,7 +28,7 @@ const constants = {
     },
 })
 export class ParamItem extends BI.Widget {
-    static xtype = 'bi.component.select.control_pane.param_item';
+    static xtype = 'bi.custom.component.select.control_pane.param_item';
 
     props: ParamItemProps = {
         baseCls: 'bi-component-select-control-pane-param-item region-dimension-button bi-capsule-border',

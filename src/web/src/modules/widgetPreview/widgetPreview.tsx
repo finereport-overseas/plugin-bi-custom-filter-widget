@@ -1,11 +1,4 @@
-import {
-    Bubbles,
-    ButtonGroup,
-    isNotNull,
-    UUID,
-    VerticalFillLayout,
-    Widget,
-} from '@fui/core';
+
 import { isFilterValueNull } from '../control/utils';
 import { shortcut, store } from '../../core';
 import { WidgetPreviewModel } from './widgetPreview.model';
@@ -17,8 +10,8 @@ interface WidgetPreviewProps {
 
 @shortcut()
 @store(WidgetPreviewModel)
-export class WidgetPreview extends Widget {
-    static xtype = 'bi.design.widget.preview';
+export class WidgetPreview extends BI.Widget {
+    static xtype = 'bi.custom.design.widget.preview';
 
     static EVENT = {
         CHANGE: 'EVENT_CHANGE',
@@ -33,14 +26,14 @@ export class WidgetPreview extends Widget {
 
     private tab: any;
 
-    private buttonGroup: ButtonGroup;
+    private buttonGroup: any;
 
-    private bubbleKey = UUID();
+    private bubbleKey = BI.UUID();
 
     private setErrorTip(visible: boolean) {
         visible
-            ? Bubbles.show(this.bubbleKey, BI.i18nText('BI-Design_Option_Range_Empty_Tip'), this.buttonGroup, {})
-            : Bubbles.hide(this.bubbleKey);
+            ? BI.Bubbles.show(this.bubbleKey, BI.i18nText('BI-Design_Option_Range_Empty_Tip'), this.buttonGroup, {})
+            : BI.Bubbles.hide(this.bubbleKey);
     }
 
     mounted() {
@@ -80,7 +73,7 @@ export class WidgetPreview extends Widget {
                                 this.setErrorTip(true);
                                 this.model.setControlInvalid(false);
                             } else {
-                                isNotNull(currentTimeTagId) && this.model.setCurrentTimeTagId(currentTimeTagId);
+                                BI.isNotNull(currentTimeTagId) && this.model.setCurrentTimeTagId(currentTimeTagId);
                                 this.model.setValueAndRefresh(v);
                                 this.setErrorTip(false);
                                 !this.model.widgetHelper.isControlValid() && this.model.setControlInvalid(true);

@@ -1,22 +1,5 @@
-import { AbstractFilterItem } from '@fui/materials';
 import { shortcut, store } from '../../../../../../core';
-import {
-    ButtonGroup,
-    SignEditor,
-    TextValueDownListCombo,
-    emptyFn,
-    VerticalLayout,
-    FloatLeftLayout,
-    VerticalAdaptLayout,
-    TextButton,
-    Controller,
-    Events,
-    AbsoluteLayout,
-    IconButton,
-    isPositiveInteger,
-    isEmptyString,
-    extend,
-} from '@fui/core';
+
 import { FilterMultiSelect } from './multiselect';
 import { DimensionStringModel } from './string.model';
 import { DimensionStringItemConstant } from '../../../../contsant';
@@ -65,20 +48,20 @@ interface DimensionStringProps {
         };
     },
 })
-export class DimensionString extends AbstractFilterItem {
+export class DimensionString extends BI.AbstractFilterItem {
     static xtype = 'bi.design.control.dimension.filter.string';
 
     props: DimensionStringProps = {
         extraCls: 'bi-dimension-string-filter-item bi-filter-item bi-border-left bi-border-bottom',
-        afterValueChange: emptyFn,
-        onDelete: emptyFn,
+        afterValueChange: any,
+        onDelete: any,
         filterType: 1,
         filterValue: null,
         dimension: null,
         tableName: [],
         node: {
-            set: emptyFn,
-            get: emptyFn,
+            set: any,
+            get: any,
         },
         dId: '',
         id: '',
@@ -88,9 +71,9 @@ export class DimensionString extends AbstractFilterItem {
     private model: DimensionStringModel['model'];
     private store: DimensionStringModel['store'];
 
-    private filterWidget: FilterMultiSelect | SignEditor ;
-    private filterWidgetContainer: ButtonGroup;
-    private filterType: TextValueDownListCombo;
+    private filterWidget: any ;
+    private filterWidgetContainer: any;
+    private filterType: any;
 
     watch = {
         filterType: (v: number) => {
@@ -114,11 +97,11 @@ export class DimensionString extends AbstractFilterItem {
         const fieldName = dimension?.name;
 
         return [
-            <VerticalLayout scrolly={false}>
+            <BI.VerticalLayout scrolly={false}>
                 <el lgap={10}>
-                    <FloatLeftLayout rgap={constant.LEFT_ITEMS_H_GAP}>
-                        <VerticalAdaptLayout height={constant.CONTAINER_HEIGHT}>
-                            <TextButton
+                    <BI.FloatLeftLayout rgap={constant.LEFT_ITEMS_H_GAP}>
+                        <BI.VerticalAdaptLayout height={constant.CONTAINER_HEIGHT}>
+                            <BI.TextButton
                                 text={fieldName}
                                 title={fieldName}
                                 textAlign="left"
@@ -129,17 +112,17 @@ export class DimensionString extends AbstractFilterItem {
                                 $testId="bi-control-widget-string-filter-item-click"
                                 listeners={[
                                     {
-                                        eventName: Controller.EVENT_CHANGE,
+                                        eventName: BI.Controller.EVENT_CHANGE,
                                         action: () => {
-                                            this.fireEvent(Controller.EVENT_CHANGE, Events.CLICK, '', this);
+                                            this.fireEvent(BI.Controller.EVENT_CHANGE, BI.Events.CLICK, '', this);
                                         },
                                     },
                                 ]}
                             />
-                        </VerticalAdaptLayout>
-                        <VerticalAdaptLayout height={constant.CONTAINER_HEIGHT}>
+                        </BI.VerticalAdaptLayout>
+                        <BI.VerticalAdaptLayout height={constant.CONTAINER_HEIGHT}>
                             <el rgap={constant.LEFT_ITEMS_H_GAP}>
-                                <TextValueDownListCombo
+                                <BI.TextValueDownListCombo
                                     simple
                                     $value="combo"
                                     value={this.model.filterType}
@@ -153,7 +136,7 @@ export class DimensionString extends AbstractFilterItem {
                                     }}
                                     listeners={[
                                         {
-                                            eventName: TextValueDownListCombo.EVENT_CHANGE,
+                                            eventName: BI.TextValueDownListCombo.EVENT_CHANGE,
                                             action: () => {
                                                 this.store.setFilterType(this.filterType.getValue()[0] as number);
                                             },
@@ -162,35 +145,35 @@ export class DimensionString extends AbstractFilterItem {
                                 />
                             </el>
                             <el rgap={BI.BICst.FILTER_ITEM_LAST_RGAP}>
-                                <ButtonGroup
-                                    layouts={<FloatLeftLayout />}
+                                <BI.ButtonGroup
+                                    layouts={<BI.FloatLeftLayout />}
                                     ref={ref => {
                                         this.filterWidgetContainer = ref;
                                     }}
                                 >
                                     {this.refreshFilterWidget(this.model.filterType, this.model.filterValue)}
-                                </ButtonGroup>
+                                </BI.ButtonGroup>
                             </el>
-                        </VerticalAdaptLayout>
-                    </FloatLeftLayout>
+                        </BI.VerticalAdaptLayout>
+                    </BI.FloatLeftLayout>
                 </el>
-            </VerticalLayout>,
-            <AbsoluteLayout>
+            </BI.VerticalLayout>,
+            <BI.AbsoluteLayout>
                 <el top={12} right={10}>
-                    <IconButton
+                    <BI.IconButton
                         cls="delete-font delete-button"
                         listeners={[
                             {
-                                eventName: Controller.EVENT_CHANGE,
+                                eventName: BI.Controller.EVENT_CHANGE,
                                 action: () => {
-                                    this.fireEvent(Controller.EVENT_CHANGE, Events.DESTROY, id, this);
+                                    this.fireEvent(BI.Controller.EVENT_CHANGE, BI.Events.DESTROY, id, this);
                                     onDelete(id);
                                 },
                             },
                         ]}
                     />
                 </el>
-            </AbsoluteLayout>,
+            </BI.AbsoluteLayout>,
         ];
     }
 
@@ -245,7 +228,7 @@ export class DimensionString extends AbstractFilterItem {
 
     private createStringInput(initData: { type: number; value: Array<Obj> } | undefined) {
         return (
-            <SignEditor
+            <BI.SignEditor
                 simple
                 allowBlank
                 value={initData}
@@ -259,7 +242,7 @@ export class DimensionString extends AbstractFilterItem {
                 }}
                 listeners={[
                     {
-                        eventName: SignEditor.EVENT_CHANGE,
+                        eventName: BI.SignEditor.EVENT_CHANGE,
                         action: () => {
                             this.store.setFilterValue(this.filterWidget.getValue());
                         },
@@ -275,7 +258,7 @@ export class DimensionString extends AbstractFilterItem {
             width: 180,
             height: 28,
             value: initData,
-            validationChecker: (v: any) => isPositiveInteger(v) || isEmptyString(v),
+            validationChecker: (v: any) => BI.isPositiveInteger(v) || BI.isEmptyString(v),
             ref: (ref: any) => {
                 this.filterWidget = ref;
             },
@@ -292,7 +275,7 @@ export class DimensionString extends AbstractFilterItem {
 
     private setNodeData(v: Obj) {
         const { node } = this.options;
-        node.set('data', extend(node.get('data'), v));
+        node.set('data', BI.extend(node.get('data'), v));
     }
 
     private getFilterLevel() {

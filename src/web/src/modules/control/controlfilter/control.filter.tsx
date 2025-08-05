@@ -1,17 +1,6 @@
 import './control.filter.less';
 import { shortcut, store } from '../../../core/index';
-import {
-    isNull,
-    isEmptyArray,
-    map,
-    size,
-    uniq,
-    filter,
-    isNotEmptyString,
-    isNotNull,
-    UUID,
-    indexOf,
-} from '@fui/core';
+
 import { ControlFilterModel } from './control.filter.model';
 import { insertDropPlaceholder, addRegionBorder, removeRegionBorder } from '../utils/index';
 
@@ -66,13 +55,14 @@ export class ControlFilter extends BI.Widget {
 
         value: (value: Obj | null) => {
             // 文本控件、树控件在dimension改变后需要重置
-            if (isNull(value)) {
+            if (BI.isNull(value)) {
                 this.controlPane.reset();
             }
         },
     };
 
     mounted() {
+        console.log('hello world')
         this.store.checkFormulasValidation();
 
         this.dimRegionSection.element.droppable(this.getDropFieldOption(RegionType.DIM_REGION));
@@ -89,7 +79,7 @@ export class ControlFilter extends BI.Widget {
     private renderControlPane() {
         return (
             <BI.Widget
-                type="bi.control.widget.wrapper"
+                type={'bi.control.widget.wrapper'}
                 ref={(container: any) => {
                     this.controlPane = container;
                 }}
@@ -202,7 +192,7 @@ export class ControlFilter extends BI.Widget {
 
     private getDimsWithWatermark() {
         const items = this.model.dimensionItems;
-        if (isEmptyArray(items)) {
+        if (BI.isEmptyArray(items)) {
             return items.concat([
                 <BI.Label
                     height={CONSTANTS.EMPTY_TEXT_HEIGHT}
@@ -219,7 +209,7 @@ export class ControlFilter extends BI.Widget {
 
     private getParamsWithWatermark() {
         const items = this.model.paramItems;
-        if (isEmptyArray(items)) {
+        if (BI.isEmptyArray(items)) {
             return items.concat([
                 <BI.Label
                     height={CONSTANTS.EMPTY_TEXT_HEIGHT}
@@ -433,20 +423,20 @@ export class ControlFilter extends BI.Widget {
             return;
         }
 
-        const fIds = map(fields, 'id').concat(map(this.model.dimensions, 'fieldId'));
+        const fIds = BI.map(fields, 'id').concat(BI.map(this.model.dimensions, 'fieldId'));
 
         const diffTable =
-            size(
-                uniq(
-                    filter(
-                        map(fIds, (_index, fieldId) => BI.Utils.getOriginTableNameById(fieldId)),
-                        (_index, tableName) => isNotEmptyString(tableName) && isNotNull(tableName)
+            BI.size(
+                BI.uniq(
+                    BI.filter(
+                        BI.map(fIds, (_index, fieldId) => BI.Utils.getOriginTableNameById(fieldId)),
+                        (_index, tableName) => BI.isNotEmptyString(tableName) && BI.isNotNull(tableName)
                     )
                 )
             ) > 1;
 
         if (diffTable) {
-            const POPOVER_ID = UUID();
+            const POPOVER_ID = BI.UUID();
             BI.Popovers.create(
                 POPOVER_ID,
                 <BI.BarPopover
@@ -523,6 +513,6 @@ export class ControlFilter extends BI.Widget {
         }
         const nextDid = placeholder.next().attr('dimensionId');
 
-        return indexOf(this.model.view[BI.BICst.REGION.DIMENSION1], nextDid);
+        return BI.indexOf(this.model.view[BI.BICst.REGION.DIMENSION1], nextDid);
     }
 }

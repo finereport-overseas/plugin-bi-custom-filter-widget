@@ -1,56 +1,4 @@
-import {
-    each,
-    parseInt,
-    isNotNull,
-    max,
-    print,
-    isObject,
-    has,
-    isArray,
-    some,
-    isEqual,
-    isEmptyObject,
-    DynamicDateHelper,
-    deepClone,
-    get,
-    checkDateVoid,
-    isNull,
-    isEmptyString,
-    uniq,
-    first,
-    replaceAll,
-    UUID,
-    isNotEmptyArray,
-    sortBy,
-    isEmptyArray,
-    find,
-    isNotEmptyString,
-    isKey,
-    size,
-    DynamicDatePane,
-    Selection,
-    concat,
-    uniqBy,
-    contains,
-    map,
-    filter,
-    extend,
-    last,
-    cjkDecode,
-    isEmpty,
-    makeArray,
-    Func,
-    isNaturalNumber,
-    keys,
-    Cache,
-    history,
-    inherit,
-    isString,
-    omit,
-    isNotEmptyObject,
-    size as biSize,
-} from '@fui/core';
-import { NicEditor } from '@fui/materials';
+
 import axios from "axios";
 import { PreviewCalLimit, DetailDateType, controlTypes, MeasureType, BusinessModelIconConstant, TARGET_NAME_FIELD_ID, COUNT_FIELD_ID, EngineType, SortType, ItemType, FieldType, FieldState, DesignFieldConstant, WidgetConstant, TableIconConstant, PublishStatus, ModuleType, CUSTOM_FIELD_CONFIG, ControlDimensionConfConstant, TableType } from '../contsant/index';
 
@@ -63,26 +11,26 @@ export function isFilterValueNull(value: Obj) {
     // 判断区间为空: 年月区间左右选择后又清除{start: null, endL null}
     let isStartEmpty = false;
     let isEndEmpty = false;
-    if (isObject(value)) {
-        if (has(value, 'start')) {
-            isStartEmpty = !isNotNull(value.start);
+    if (BI.isObject(value)) {
+        if (BI.has(value, 'start')) {
+            isStartEmpty = !BI.isNotNull(value.start);
         }
-        if (has(value, 'end')) {
-            isEndEmpty = !isNotNull(value.end);
+        if (BI.has(value, 'end')) {
+            isEndEmpty = !BI.isNotNull(value.end);
         }
     }
     // 树标签：不限的情况下 v: [["_*_"], ["_*_"]..]
-    const isLabelTreeNull = isArray(value)
-        ? !some(value, (_idx: any, label: any) => !isEqual(label, [BI.BICst.LIST_LABEL_TYPE.ALL]))
+    const isLabelTreeNull = BI.isArray(value)
+        ? !BI.some(value, (_idx: any, label: any) => !BI.isEqual(label, [BI.BICst.LIST_LABEL_TYPE.ALL]))
         : false;
 
     // 文本下拉，绑定参数的时候，清空后value为{assist: [], type: 1, value: []}
     // 勾选全选，逐个取选，value: {assist: [], type: 2, value: [...]}
-    const stringListNull = isEqual(value, BI.BICst.STRING_LIST_EMPTY_VALUE) || isEqual(value, [[]]);
+    const stringListNull = BI.isEqual(value, BI.BICst.STRING_LIST_EMPTY_VALUE) || BI.isEqual(value, [[]]);
 
     // 一般控件，value: undefined | null, 列表树: {}
     return (
-        !isNotNull(value) || isEmptyObject(value) || (isStartEmpty && isEndEmpty) || isLabelTreeNull || stringListNull
+        !BI.isNotNull(value) || BI.isEmptyObject(value) || (isStartEmpty && isEndEmpty) || isLabelTreeNull || stringListNull
     );
 }
 
@@ -107,7 +55,7 @@ function getEngineTypeValue(engineType?: any): number | undefined {
 function getReqEngineTypeUrl(engineType?: any) {
     const type = getEngineTypeValue(engineType);
 
-    return isNotNull(type) ? `?engineType=${type}` : '';
+    return BI.isNotNull(type) ? `?engineType=${type}` : '';
 }
 
 /**
@@ -123,10 +71,10 @@ export function getOriginTableNameById(fId: string) {
             return '';
         }
 
-        const fieldCodeName = first(items);
+        const fieldCodeName = BI.first(items);
 
         // BI-80487 后端对表名的编码仅仅是将_转换为[5f]，不该过多解码
-        return replaceAll(fieldCodeName, '\\[5f\\]', '_');
+        return BI.replaceAll(fieldCodeName, '\\[5f\\]', '_');
     } catch (err) {
         return '';
     }
@@ -140,10 +88,10 @@ export function getOriginTableNameById(fId: string) {
 export function getControlUsedMeasuresAndTableNames(fieldIds: string[], measureHelper: any) {
     const measures: any = [];
     let generaTableNames: string[] = [];
-    each(uniq(fieldIds), (_i: any, id: any) => {
+    BI.each(BI.uniq(fieldIds), (_i: any, id: any) => {
         const measure = measureHelper.getMeasure(id);
 
-        if (isNotNull(measure)) {
+        if (BI.isNotNull(measure)) {
             measures.push(measure);
         }
 
@@ -154,7 +102,7 @@ export function getControlUsedMeasuresAndTableNames(fieldIds: string[], measureH
         } else {
             const tableName = isTargetNameField(id) ? '' : getOriginTableNameById(id);
 
-            !isEmptyString(tableName) && generaTableNames.push(tableName);
+            !BI.isEmptyString(tableName) && generaTableNames.push(tableName);
         }
     });
 
@@ -170,7 +118,7 @@ export class FetchSource {
     private cancelled = false;
 
     constructor(id?: string, url?: string) {
-        this.id = id || UUID();
+        this.id = id || BI.UUID();
         this.url = url || '';
     }
 
@@ -234,7 +182,7 @@ export function doPostByConfig(
     let sourceId: string | null = null;
 
     if (!requestSource) {
-        sourceId = UUID();
+        sourceId = BI.UUID();
         templateHelper.setRequestSource(sourceId, url);
         requestSource = templateHelper.getRequestSource(sourceId);
     }
@@ -271,7 +219,7 @@ function doGetByConfig(url: string, data: any, opt: { templateHelper: any; sourc
     let requestSource = source;
 
     if (!requestSource) {
-        const sourceId = UUID();
+        const sourceId = BI.UUID();
         templateHelper.setRequestSource(sourceId, url);
         requestSource = templateHelper.getRequestSource(sourceId);
     }
@@ -347,7 +295,7 @@ export function getDesignAnalysisFolder(id: string, opt: { templateHelper: any }
  */
 export function getDesignAnalysisFolders(opt: { templateHelper: any }) {
     return doGetByConfig('folders/analysis', {}, opt).then((res: Obj) => {
-        each(res.data, (_index: any, group: Obj) => {
+        BI.each(res.data, (_index: any, group: Obj) => {
             addGroup(group, opt.templateHelper.getPoolHelper());
         });
 
@@ -444,7 +392,7 @@ export function sortItems<T>(
     tableCustomOrder?: string[]
 ): T[] {
     // 如果有自定义顺序，就按照自定义顺序排序
-    if (tableCustomOrder && isNotEmptyArray(tableCustomOrder) && sortType === SortType.CUSTOM) {
+    if (tableCustomOrder && BI.isNotEmptyArray(tableCustomOrder) && sortType === SortType.CUSTOM) {
         return items.sort(
             (a, b) => tableCustomOrder.indexOf(a.name || a.id) - tableCustomOrder.indexOf(b.name || b.id)
         );
@@ -484,7 +432,7 @@ export function sortItems<T>(
 export function isFieldValid(field: any, templateHelper: any, targetFieldTypes: number[] = []) {
     const { type, id, source, calculate } = field;
     // 如果有指定字段类型，则需要过滤类型
-    if (!(isEmptyArray(targetFieldTypes) || targetFieldTypes.includes(type))) {
+    if (!(BI.isEmptyArray(targetFieldTypes) || targetFieldTypes.includes(type))) {
         return false;
     }
 
@@ -520,7 +468,7 @@ export function isFieldValid(field: any, templateHelper: any, targetFieldTypes: 
  */
 export function calcOriginalFieldType(type: number) {
     let originalFieldType = type;
-    some(DesignFieldConstant, (_index: any, fieldObj: Obj) => {
+    BI.some(DesignFieldConstant, (_index: any, fieldObj: Obj) => {
         if (type === fieldObj.transferType) {
             originalFieldType = fieldObj.type;
 
@@ -538,7 +486,7 @@ export function calcOriginalFieldType(type: number) {
  */
 export function getAttrByFieldType(fieldType: number) {
     return (
-        find(DesignFieldConstant, (_index: any, obj: any) => obj.type === fieldType) ||
+        BI.find(DesignFieldConstant, (_index: any, obj: any) => obj.type === fieldType) ||
         ({} as any)
     );
 }
@@ -549,11 +497,11 @@ export function isCalculateFieldByFieldType(type: number) {
     return [BI.BICst.BASE_TYPE.CALCULATE, BI.BICst.BASE_TYPE.AGG_CALC].includes(fieldAttr.baseType);
 }
 export function getTableIcon(table: any) {
-    const item = find(TableIconConstant, (_idx, item) => item.type === table.type);
+    const item = BI.find(TableIconConstant, (_idx, item) => item.type === table.type);
     if (item?.actualValue) {
         return item?.actualValue;
     }
-    const iconCls = isNotNull(item) && isNotNull(item.value) ? item.value : 'analysis-table';
+    const iconCls = BI.isNotNull(item) && BI.isNotNull(item.value) ? item.value : 'analysis-table';
     const isPublished = [PublishStatus.PUBLISH, PublishStatus.APPLYING].includes(table?.publishStatus);
 
     if (table.moduleType === ModuleType.PUBLIC && item?.type === TableType.ANALYSIS) {
@@ -609,16 +557,16 @@ export function getDashboardSubjectBusinessModelFields(
  * @returns {*|string}
  */
 export function getTableTitle(table: any, disabled: boolean, engineType: EngineType | null) {
-    if (isNotNull(engineType) && engineType !== table.engineType && disabled) {
+    if (BI.isNotNull(engineType) && engineType !== table.engineType && disabled) {
         return BI.i18nText('BI-Conf_Engine_Type_No_Match');
     }
     const titleArr: Array<string> = [];
     const tableName = BI.Utils.getTableDisplayName(table);
     titleArr.push(disabled ? BI.i18nText('BI-Conf_Table_Name_With_Colon') + tableName : tableName);
-    if (isKey(table.comment)) {
+    if (BI.isKey(table.comment)) {
         titleArr.push(BI.i18nText('BI-Conf_Table_Comment_Colon') + table.comment);
     }
-    if (isNotEmptyString(table.position)) {
+    if (BI.isNotEmptyString(table.position)) {
         titleArr.push(BI.i18nText('BI-Conf_Position_With_Colon') + table.position);
     }
     if (!disabled) {
@@ -643,7 +591,7 @@ export function getTableTitle(table: any, disabled: boolean, engineType: EngineT
 export function insertDropPlaceholder(region: any, e: any, placeholder: any, wrapper: any) {
     const $region = region.element;
     const items = $region.find('.region-dimension-button');
-    const insert = some(items, (_i, item) => {
+    const insert = BI.some(items, (_i, item) => {
         const isInItem = $(item).__isMouseInBounds__(e);
         if (isInItem) {
             const $item = $(item);
@@ -666,7 +614,7 @@ export function insertDropPlaceholder(region: any, e: any, placeholder: any, wra
         return;
     }
     // region内部移动
-    if (size(items) > 0) {
+    if (BI.size(items) > 0) {
         const lastItem = $(items[items.length - 1]);
         const left = lastItem.offset().left;
         const inBlankArea = e.pageX > left + lastItem.width() && e.pageY > lastItem.offset().top;
@@ -692,7 +640,7 @@ export function removeRegionBorder(el: any) {
  */
 export function getDefaultWidgetNameByWidgetType(type: number) {
     let name = BI.i18nText('BI-Design_Unnamed_Component');
-    some(WidgetConstant, (_i, item) => {
+    BI.some(WidgetConstant, (_i, item) => {
         if (item.type === type) {
             name = item.name;
 
@@ -710,7 +658,7 @@ export function getDefaultWidgetNameByWidgetType(type: number) {
  * @return {*}
  */
 export function getPlainTextWidgetNameByName(name: string = '') {
-    return NicEditor.htmlDecode(
+    return BI.NicEditor.htmlDecode(
         name.replaceAll(BI.BICst.REGULAR_STRING.HTML_STYLE_TAG, '').replaceAll(BI.BICst.REGULAR_STRING.ENTER, '')
     );
 }
@@ -725,19 +673,19 @@ export function getDynamicDefaultValue(widgetType: number, value: Obj, showTime:
             return {
                 assist: [],
                 // Multi 代表正选，ALL 代表反选
-                type: Selection.Multi,
+                type: BI.Selection.Multi,
                 value: [value],
             };
         case BI.BICst.DESIGN.WIDGET.YEAR:
             return {
-                type: DynamicDatePane.Static,
+                type: BI.DynamicDatePane.Static,
                 value: {
                     year: value.year,
                 },
             };
         case BI.BICst.DESIGN.WIDGET.MONTH:
             return {
-                type: DynamicDatePane.Static,
+                type: BI.DynamicDatePane.Static,
                 value: {
                     year: value.year,
                     month: value.month,
@@ -745,7 +693,7 @@ export function getDynamicDefaultValue(widgetType: number, value: Obj, showTime:
             };
         case BI.BICst.DESIGN.WIDGET.QUARTER:
             return {
-                type: DynamicDatePane.Static,
+                type: BI.DynamicDatePane.Static,
                 value: {
                     year: value.year,
                     quarter: value.quarter,
@@ -756,7 +704,7 @@ export function getDynamicDefaultValue(widgetType: number, value: Obj, showTime:
         default:
             if (showTime === BI.BICst.SHOW_TIME.SHOW) {
                 return {
-                    type: DynamicDatePane.Static,
+                    type: BI.DynamicDatePane.Static,
                     value: {
                         year: value.year,
                         month: value.month,
@@ -768,7 +716,7 @@ export function getDynamicDefaultValue(widgetType: number, value: Obj, showTime:
                 };
             }
 
-            return { type: DynamicDatePane.Static, value: { year: value.year, month: value.month, day: value.day } };
+            return { type: BI.DynamicDatePane.Static, value: { year: value.year, month: value.month, day: value.day } };
     }
 }
 
@@ -819,12 +767,12 @@ export function getDimensionTypeByFieldType(fieldType: number) {
 
 export function setControlDefaultFieldConfig(dimConfig: any, poolHelper: any) {
     const defaultFieldSettings = BI.Providers.getProvider('bi.provider.design.field.default.setting').getDefaultFiledConfig();
-    if (isEmptyArray(defaultFieldSettings)) {
+    if (BI.isEmptyArray(defaultFieldSettings)) {
         return;
     }
 
     const fieldId = dimConfig.fieldId;
-    each(defaultFieldSettings, (_idx, customFieldConfig: any) => {
+    BI.each(defaultFieldSettings, (_idx, customFieldConfig: any) => {
         if (customFieldConfig.id === fieldId || customFieldConfig.name === poolHelper.getFieldNameById(fieldId)) {
             const injectValue: Obj = customFieldConfig.value;
 
@@ -840,7 +788,7 @@ export function setControlDefaultFieldConfig(dimConfig: any, poolHelper: any) {
                 let targetFieldId = injectValue.sortTarget;
                 if (injectValue.sortTargetName) {
                     const tableName = poolHelper.getTableNameByFieldIdInDataPool(fieldId);
-                    some(poolHelper.getFieldsByTableName(tableName), (_idx, field: any) => {
+                    BI.some(poolHelper.getFieldsByTableName(tableName), (_idx, field: any) => {
                         if (injectValue.sortTargetName === poolHelper.getFieldNameById(field.id)) {
                             targetFieldId = field.id;
                         }
@@ -865,9 +813,9 @@ export function setControlDefaultFieldConfig(dimConfig: any, poolHelper: any) {
  */
 export function addDimensions4Control(fields: any[], templateHelper: any) {
     const dims: Obj[] = [];
-    const controlDimensionConfConstant = deepClone(ControlDimensionConfConstant);
-    each(fields, (_i, field) => {
-        const dId = UUID();
+    const controlDimensionConfConstant = BI.deepClone(ControlDimensionConfConstant);
+    BI.each(fields, (_i, field) => {
+        const dId = BI.UUID();
         const type = getDimensionTypeByFieldType(field.type);
         const name =
             field.transferName ||
@@ -894,7 +842,7 @@ export function addDimensions4Control(fields: any[], templateHelper: any) {
 
 export const mergeUtils = <T>(utils: T): T => {
     BI.Utils = BI.Utils || {};
-    extend(BI.Utils, utils);
+    BI.extend(BI.Utils, utils);
 
     return BI.Utils;
 };
@@ -912,10 +860,10 @@ export const CommonUtils = mergeUtils({
      * @returns {string} 当前用户名
      */
     getCurrentUsername() {
-        if (isNotNull(BI.personal)) {
+        if (BI.isNotNull(BI.personal)) {
             return BI.personal.username;
         }
-        if (isNotNull(window.Dec) && isNotNull(Dec.personal)) {
+        if (BI.isNotNull(window.Dec) && BI.isNotNull(Dec.personal)) {
             return Dec.personal.username;
         }
     },
@@ -924,10 +872,10 @@ export const CommonUtils = mergeUtils({
      * @returns {string} 当前用户ID
      */
     getCurrentUserId() {
-        if (isNotNull(BI.personal)) {
+        if (BI.isNotNull(BI.personal)) {
             return BI.personal.userId;
         }
-        if (isNotNull(window.Dec) && isNotNull(Dec.personal)) {
+        if (BI.isNotNull(window.Dec) && BI.isNotNull(Dec.personal)) {
             return Dec.personal.userId;
         }
     },
@@ -956,7 +904,7 @@ export const CommonUtils = mergeUtils({
         const numCalFields: any[] = [];
         const dateFields: any[] = [];
         const dateCalFields: any[] = [];
-        each(fields, (_idx, field) => {
+        BI.each(fields, (_idx, field) => {
             switch (field[typeKey]) {
                 case BI.BICst.COLUMN.STRING:
                 case BI.BICst.COLUMN.STRING_DIMENSION:
@@ -990,14 +938,14 @@ export const CommonUtils = mergeUtils({
             }
         });
 
-        return concat(
-            Func.getSortedResult(numFields, key),
-            Func.getSortedResult(numAggFields, key),
-            Func.getSortedResult(numCalFields, key),
-            Func.getSortedResult(strFields, key),
-            Func.getSortedResult(strCalFields, key),
-            Func.getSortedResult(dateFields, key),
-            Func.getSortedResult(dateCalFields, key)
+        return BI.concat(
+            BI.Func.getSortedResult(numFields, key),
+            BI.Func.getSortedResult(numAggFields, key),
+            BI.Func.getSortedResult(numCalFields, key),
+            BI.Func.getSortedResult(strFields, key),
+            BI.Func.getSortedResult(strCalFields, key),
+            BI.Func.getSortedResult(dateFields, key),
+            BI.Func.getSortedResult(dateCalFields, key)
         );
     },
 
@@ -1008,8 +956,8 @@ export const CommonUtils = mergeUtils({
      */
     transformConditions2Tree(conditions: Obj[]) {
         const self = this;
-        each(conditions, (_i, condition) => {
-            condition.id || (condition.id = UUID());
+        BI.each(conditions, (_i, condition) => {
+            condition.id || (condition.id = BI.UUID());
             condition.value = condition.filterType;
             if (
                 condition.filterType === BI.BICst.ANALYSIS_FILTER_TYPE.AND ||
@@ -1030,20 +978,20 @@ export const CommonUtils = mergeUtils({
  * @return {*}
  */
 export function isControlWidgetByWidgetType(widgetType: Number) {
-    return contains(controlTypes, widgetType);
+    return BI.contains(controlTypes, widgetType);
 }
 
 const checkValueValid = (type: number, value: Obj, hasUrlParams: boolean) => {
-    if (isEmpty(value)) {
+    if (BI.isEmpty(value)) {
         return hasUrlParams;
     }
     switch (type) {
         case BI.BICst.DESIGN.WIDGET.NUMBER:
-            return !(isEmptyString(value.min) && isEmptyString(value.max));
+            return !(BI.isEmptyString(value.min) && BI.isEmptyString(value.max));
         case BI.BICst.DESIGN.WIDGET.DATE_PANE: {
             const v = value.value || value;
             if (value.type === BI.BICst.DATE_TYPE.STATIC) {
-                return isNotNull(v.year) && isNotNull(v.month) && isNotNull(v.day);
+                return BI.isNotNull(v.year) && BI.isNotNull(v.month) && BI.isNotNull(v.day);
             }
 
             return true;
@@ -1075,12 +1023,12 @@ const parseFilter = (filter: Obj, templateHelper: any) => {
     const filterType = filter.filterType,
         filterValue = filter.filterValue;
     if (filterType === BI.BICst.ANALYSIS_FILTER_TYPE.AND || filterType === BI.BICst.ANALYSIS_FILTER_TYPE.OR) {
-        each(filterValue, (_i, value: Obj) => {
+        BI.each(filterValue, (_i, value: Obj) => {
             parseFilter(value, templateHelper);
         });
     }
     // wId的需要转化控件值
-    if (isNotNull(filterValue) && has(filterValue, 'wId')) {
+    if (BI.isNotNull(filterValue) && BI.has(filterValue, 'wId')) {
         const filterWId = filterValue.wId;
         const widgetHelper = templateHelper.getWidgetHelper(filterWId);
         let wValue = templateHelper.isWidgetExistById(filterWId) ? widgetHelper.getResultWidgetValue() : null;
@@ -1096,7 +1044,7 @@ const parseFilter = (filter: Obj, templateHelper: any) => {
                     widget: {
                         type,
                         value: wValue,
-                        point: contains(
+                        point: BI.contains(
                             [
                                 BI.BICst.DESIGN.WIDGET.DATE_INTERVAL,
                                 BI.BICst.DESIGN.WIDGET.YEAR_MONTH_INTERVAL,
@@ -1115,7 +1063,7 @@ const parseFilter = (filter: Obj, templateHelper: any) => {
             case BI.BICst.ANALYSIS_FILTER_DATE.MORE_THAN_DATE_WIDGET_VALUE:
             case BI.BICst.ANALYSIS_FILTER_DATE.EQUAL_TO_DATE_WIDGET_VALUE:
             case BI.BICst.ANALYSIS_FILTER_DATE.NOT_EQUAL_TO_DATE_WIDGET_VALUE:
-                value = isNull(wValue)
+                value = BI.isNull(wValue)
                     ? null
                     : filterValue.startOrEnd === 1
                         ? wValue.start
@@ -1147,7 +1095,7 @@ function triggerTableCache(
     }
 ) {
     return opt.templateHelper.checkUseFullData(widgetSetting).then(useFullData => {
-        const previewCalLimit = isNull(useFullData)
+        const previewCalLimit = BI.isNull(useFullData)
             ? undefined
             : useFullData
                 ? PreviewCalLimit.ALL
@@ -1156,870 +1104,870 @@ function triggerTableCache(
     });
 }
 
-/**
- * 获取组件展示数据
- * @param {object} widgetSetting 组件信息
- * @param {object} opt 组件信息
- */
-export function getWidgetData(
-    widgetSetting: any,
-    opt: {
-        templateHelper: any;
-        engineType?: EngineType;
-        headers?: Obj;
-        urlParams?: Obj;
-        source?: FetchSource;
-        showSectionError?: boolean;
-        needReqTableCache?: boolean;
-        useOriginalData?: boolean;
-    }
-) {
-    // BI-80013 给仪表板的data请求的url上加上engineType，便于服务器转发，提升集群性能
-    // KERNEL-19502 改在doPostByConfig中加了
-    const url = `widget/data`;
+// /**
+//  * 获取组件展示数据
+//  * @param {object} widgetSetting 组件信息
+//  * @param {object} opt 组件信息
+//  */
+// export function getWidgetData(
+//     widgetSetting: any,
+//     opt: {
+//         templateHelper: any;
+//         engineType?: EngineType;
+//         headers?: Obj;
+//         urlParams?: Obj;
+//         source?: FetchSource;
+//         showSectionError?: boolean;
+//         needReqTableCache?: boolean;
+//         useOriginalData?: boolean;
+//     }
+// ) {
+//     // BI-80013 给仪表板的data请求的url上加上engineType，便于服务器转发，提升集群性能
+//     // KERNEL-19502 改在doPostByConfig中加了
+//     const url = `widget/data`;
+//
+//     // 先屏蔽 socket 请求方案
+//     // return SocketRequestPool.add(SocketEvent.GET_WIDGET_DATA, SocketEvent.PUSH_WIDGET_DATA, {
+//     //     parameters: {
+//     //         engineType: getEngineTypeValue(opt.engineType),
+//     //     },
+//     //     payloads: widgetSetting,
+//     // }).catch(() => {
+//     //     // 失败则换用 http
+//     //     return doPostByConfig(url, CalculationUtils.adjustWidgetData(widgetSetting, opt.templateHelper), opt);
+//     // });
+//     return triggerTableCache(widgetSetting, opt).then(previewCalLimit => {
+//         const setting = opt.useOriginalData
+//             ? widgetSetting
+//             : CalculationUtils.adjustWidgetData(widgetSetting, opt.templateHelper, previewCalLimit);
+//
+//         return doPostByConfig(url, setting, { ...opt, engineType: getEngineTypeValue(opt.engineType) });
+//     });
+// }
 
-    // 先屏蔽 socket 请求方案
-    // return SocketRequestPool.add(SocketEvent.GET_WIDGET_DATA, SocketEvent.PUSH_WIDGET_DATA, {
-    //     parameters: {
-    //         engineType: getEngineTypeValue(opt.engineType),
-    //     },
-    //     payloads: widgetSetting,
-    // }).catch(() => {
-    //     // 失败则换用 http
-    //     return doPostByConfig(url, CalculationUtils.adjustWidgetData(widgetSetting, opt.templateHelper), opt);
-    // });
-    return triggerTableCache(widgetSetting, opt).then(previewCalLimit => {
-        const setting = opt.useOriginalData
-            ? widgetSetting
-            : CalculationUtils.adjustWidgetData(widgetSetting, opt.templateHelper, previewCalLimit);
-
-        return doPostByConfig(url, setting, { ...opt, engineType: getEngineTypeValue(opt.engineType) });
-    });
-}
-
-export const CalculationUtils = mergeUtils({
-    /**
-     * 根据维度信息获取维度的所有值(自定义排序)
-     * @param {string} tableName 表名
-     * @param {object} dimension 维度信息
-     * @param {object} opt 维度信息
-     */
-    getDimensionDataByDimension: (
-        tableNames: string[],
-        dimension: any,
-        opt: {
-            templateHelper: any;
-            isModelField?: boolean;
-        }
-    ) => {
-        // 这里用templateHelper，添加控件，弹出控件面板，还没确认添加，templateHelper里没widgetHelper
-        const { templateHelper, isModelField = false } = opt;
-        const measureHelper = templateHelper.getMeasurePoolHelper().getMeasureHelper();
-        const reportId = templateHelper.getReportId();
-        const engineType = isModelField
-            ? templateHelper.getPoolHelper().getEngineTypeByTableName(tableNames[0])
-            : templateHelper.getPoolHelper().getEngineTypeByTableName(tableNames[0]);
-        const fieldIds: string[] = uniq(concat([dimension.fieldId], dimension?.sort?.targetFieldId || []));
-
-        const measures = uniqBy(
-            fieldIds.reduce<any[]>(
-                (result, fieldId) => result.concat(measureHelper.getRelationMeasures(fieldId)),
-                []
-            ),
-            'id'
-        ).filter(measure => measure.measureType !== MeasureType.PARAMETER);
-
-        const view: any = {};
-        view[BI.BICst.REGION.DIMENSION1] = [dimension.id];
-        view[BI.BICst.REGION.TARGET1] = [];
-
-        const dimensions: KeyMap<any> = {};
-        dimensions[dimension.id] = dimension;
-
-        const widget = {
-            dimensions,
-            type: BI.BICst.DESIGN.WIDGET.TABLE,
-            view,
-            wId: UUID(),
-            tableName: isModelField ? [] : tableNames,
-            measures,
-            page: 0,
-            reportId,
-            realData: true,
-            settings: {
-                tableStyle: {
-                    rowCounts: 100,
-                },
-            },
-            widgetParameters: measureHelper.getWidgetParameters(),
-        };
-
-        return getWidgetData(widget, {
-            templateHelper,
-            engineType,
-        }).then(res => first(res.data.items).children);
-    },
-    getWidgetDataMeasureTables: (
-        measures: any[],
-        dimensions: KeyMap<any>,
-        measurePoolHelper: any
-    ) => {
-        const value: KeyMap<Obj> = {};
-        each(measures, (_, measure) => {
-            const { id, measureType } = measure;
-            if (measureType === MeasureType.PARAMETER) {
-                return;
-            }
-            const tables = measurePoolHelper.getMeasureHelper().isBusinessModelMeasureById(id)
-                ? []
-                : measurePoolHelper.getTableNamesByFieldId(id);
-            const engineType = measurePoolHelper.getEngineTypeByFieldId(id);
-            const measureId = measurePoolHelper.getMeasureHelper().getMeasureId(id);
-
-            value[id] = {
-                id,
-                measureId,
-                tables,
-                engineType,
-            };
-        });
-        const targetNameDimension = find(dimensions, (_, dimension: any) => isTargetNameField(dimension.fieldId));
-        if (targetNameDimension) {
-            value[targetNameDimension.fieldId] = {
-                tables: [],
-                engineType: measurePoolHelper.getEngineTypeByFieldId(targetNameDimension.fieldId),
-            };
-        }
-
-        return value;
-    },
-    adjustWidgetData: (widget: any, templateHelper: any, limit?: any) => {
-        const queryInfoKeys = [
-            'queryId',
-            'title',
-            'widgetIdValueMap',
-            'linkageSetting',
-            'linkageWidgets',
-            'linkages',
-            'jump',
-            'parameter',
-            'clicked',
-            'bounds',
-            'widgetId',
-            'reportWidgetId',
-            'measureTables',
-            'usedBIBusinessModels',
-            'globalFilter',
-        ];
-
-        const deleteKeys = [
-            'reportName',
-            'userId',
-            'userName',
-            'sessionId',
-            'reportId',
-            'globalFilter',
-            'parameter',
-            'linkage',
-            'realWidgetId',
-            'sourceName',
-        ];
-
-        const queryInfo: KeyMap<any> = {
-            userId: CommonUtils.getCurrentUserId(),
-            userName: CommonUtils.getCurrentUsername(),
-            sessionId: templateHelper.getSessionId(),
-            subjectId: templateHelper.getSubjectId(),
-            globalFilter: isEmptyObject(templateHelper.getGlobalFilter()) ? null : templateHelper.getGlobalFilter(),
-        };
-
-        if (templateHelper.isDoc()) {
-            queryInfo.docName = templateHelper.getDocName();
-            queryInfo.docId = templateHelper.getDocId();
-        } else if (templateHelper.isReport()) {
-            queryInfo.reportName = templateHelper.getName();
-            queryInfo.reportId = templateHelper.getReportId();
-        }
-
-        queryInfoKeys.forEach(key => {
-            let value: any;
-            switch (key) {
-                case 'linkages':
-                    value = widget.linkage;
-                    break;
-                case 'linkageWidgets':
-                    value = widget.linkageWidgets;
-                    break;
-                case 'parameter':
-                    value = widget.parameter;
-                    break;
-                case 'title':
-                    value = getPlainTextWidgetNameByName(templateHelper.getWidgetsDisplayName()[widget.wId]);
-                    break;
-                case 'reportWidgetId':
-                    value = templateHelper.isReport() ? widget.wId : undefined;
-                    break;
-                case 'widgetId':
-                    value = widget.realWidgetId;
-                    break;
-                case 'measureTables': {
-                    const measurePoolHelper = templateHelper.getMeasurePoolHelper();
-                    value = CalculationUtils.getWidgetDataMeasureTables(
-                        widget.measures,
-                        widget.dimensions,
-                        measurePoolHelper
-                    );
-                    break;
-                }
-                case 'usedBIBusinessModels': {
-                    value = {};
-                    const measurePoolHelper = templateHelper.getMeasurePoolHelper();
-
-                    const dealMeasure = (id: string) => {
-                        const measureValue = measurePoolHelper.getMeasureHelper().getMeasure(id);
-                        // 计算字段,复制的字段走measureTables
-                        if (
-                            measureValue &&
-                            !measureValue.targetIds &&
-                            (measureValue.measureType === MeasureType.BUSINESS_MODEL ||
-                                measurePoolHelper.getMeasureHelper().isBusinessModelMeasureById(id))
-                        ) {
-                            const businessModelIds = measurePoolHelper.getMeasureBusinessModelIdsByFieldId(id) || [];
-                            const engineType = measurePoolHelper.getMeasureHelper().getEngineType(id);
-
-                            businessModelIds.forEach(modelId => {
-                                value[modelId] = value[modelId] || {
-                                    id: modelId,
-                                    fields: [],
-                                    engineType,
-                                };
-                                if (!value[modelId].fields.find(field => field.id === measureValue.id)) {
-                                    value[modelId].fields.push({ ...measureValue });
-                                }
-                            });
-                        }
-                    };
-
-                    each(widget.measures, (_, measure) => {
-                        const { id, source } = measure;
-                        dealMeasure(source || id);
-                    });
-
-                    const linkageSetting = widget.queryInfo?.linkageSetting || widget.linkageSetting;
-                    if (linkageSetting) {
-                        each(linkageSetting, (wId: string, setting) => {
-                            if (
-                                isNull(setting.enable) ||
-                                setting.enable ||
-                                has(widget.queryInfo?.linkageWidgets, wId)
-                            ) {
-                                setting.depSetting?.dep.forEach(({ from, to }: { from: string; to: string }) => {
-                                    dealMeasure(from);
-                                    dealMeasure(to);
-                                });
-                            }
-                        });
-                    }
-
-                    break;
-                }
-                case 'globalFilter': {
-                    const jump = get(queryInfo, 'globalFilter.linkedWidget.jump');
-                    if (isNotEmptyArray(jump)) {
-                        const jumpTargetFieldIds: string[] = [];
-                        jump.forEach((jumpDetail: { sourceTargetFields: Obj[] }) => {
-                            jumpTargetFieldIds.push(
-                                ...map<Obj[], string>(jumpDetail.sourceTargetFields, 'targetFieldId')
-                            );
-                        });
-                        queryInfo.usedBIBusinessModels = queryInfo.usedBIBusinessModels || {};
-                        const usedBIBusinessModels = queryInfo.usedBIBusinessModels;
-                        const measurePoolHelper = templateHelper.getMeasurePoolHelper();
-                        each(jumpTargetFieldIds, (_, fieldId) => {
-                            if (measurePoolHelper.getMeasureHelper().isBusinessModelMeasureById(fieldId)) {
-                                const field = measurePoolHelper.getFieldById(fieldId);
-                                const modelId = measurePoolHelper.getMeasureBusinessModelIdsByFieldId(fieldId)[0];
-                                if (
-                                    usedBIBusinessModels[modelId] &&
-                                    !usedBIBusinessModels[modelId].fields.some(id => id === fieldId)
-                                ) {
-                                    usedBIBusinessModels[modelId].fields.push(field);
-                                }
-                            }
-                        });
-                    }
-                    break;
-                }
-                default:
-                    value = widget[key];
-            }
-            if (!isEmpty(value)) {
-                queryInfo[key] = value;
-            }
-        });
-
-        widget.queryInfo = {
-            ...widget.queryInfo,
-            ...queryInfo,
-            previewCalLimit: limit ?? templateHelper.getPreviewLimit(),
-        };
-
-        return omit(widget, queryInfoKeys.concat(deleteKeys)) as any;
-    },
-    /**
-     * 获取默认过滤值
-     * @param filterType
-     * @param options
-     * @return {*}
-     */
-    getDefaultFilterValue: (filterType: number, options: Obj = {}) => {
-        switch (filterType) {
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.BELONG_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.NOT_BELONG_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_TYPE.FORMULA:
-                return {
-                    min: '',
-                    max: '',
-                    closeMin: true,
-                    closeMax: false,
-                };
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.LARGE:
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.SMALL:
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.LARGE_OR_EQUAL:
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.SMALL_OR_EQUAL:
-                return {
-                    type: BI.BICst.ANALYSIS_FILTER_NUMBER_VALUE.SETTLED,
-                    value: '',
-                };
-            case BI.BICst.ANALYSIS_FILTER_STRING.BELONG_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_STRING.NOT_BELONG_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.BELONG_STRING_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.NOT_BELONG_STRING_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_DATE.BELONG_STRING_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_DATE.NOT_BELONG_STRING_VALUE:
-                return {
-                    type: Selection.Multi,
-                    value: [],
-                };
-            case BI.BICst.ANALYSIS_FILTER_STRING.CONTAIN:
-            case BI.BICst.ANALYSIS_FILTER_STRING.NOT_CONTAIN:
-            case BI.BICst.ANALYSIS_FILTER_STRING.BEGIN_WITH:
-            case BI.BICst.ANALYSIS_FILTER_STRING.NOT_BEGIN_WITH:
-            case BI.BICst.ANALYSIS_FILTER_STRING.END_WITH:
-            case BI.BICst.ANALYSIS_FILTER_STRING.NOT_END_WITH:
-            case BI.BICst.ANALYSIS_FILTER_STRING.TOP_N:
-            case BI.BICst.ANALYSIS_FILTER_STRING.BOTTOM_N:
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.EQUAL_TO:
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.NOT_EQUAL_TO:
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.TOP_N:
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.BOTTOM_N:
-            case BI.BICst.ANALYSIS_FILTER_DATE.TOP_N:
-            case BI.BICst.ANALYSIS_FILTER_DATE.BOTTOM_N:
-            case BI.BICst.ANALYSIS_FILTER_DATE.CONTAIN:
-            case BI.BICst.ANALYSIS_FILTER_DATE.NOT_CONTAIN:
-            case BI.BICst.ANALYSIS_FILTER_DATE.BEGIN_WITH:
-            case BI.BICst.ANALYSIS_FILTER_DATE.NOT_BEGIN_WITH:
-            case BI.BICst.ANALYSIS_FILTER_DATE.END_WITH:
-            case BI.BICst.ANALYSIS_FILTER_DATE.NOT_END_WITH:
-                return '';
-            case BI.BICst.ANALYSIS_FILTER_STRING.IS_NULL:
-            case BI.BICst.ANALYSIS_FILTER_STRING.NOT_NULL:
-            case BI.BICst.ANALYSIS_FILTER_DATE.IS_NULL:
-            case BI.BICst.ANALYSIS_FILTER_DATE.NOT_NULL:
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.IS_NULL:
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.NOT_NULL:
-                return [];
-            case BI.BICst.ANALYSIS_FILTER_STRING.CONTAIN_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_STRING.NOT_CONTAIN_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_STRING.BEGIN_WITH_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_STRING.END_WITH_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_STRING.NOT_BEGIN_WITH_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_STRING.NOT_END_WITH_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_STRING.TOP_N_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_STRING.BOTTOM_N_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_STRING.BELONG_STRING_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_STRING.NOT_BELONG_STRING_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.BELONG_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.EQUAL_TO_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.NOT_EQUAL_TO_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.LARGE_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.SMALL_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.LARGE_OR_EQUAL_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.SMALL_OR_EQUAL_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.TOP_N_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.BOTTOM_N_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.BELONG_STRING_VALUE_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_NUMBER.NOT_BELONG_STRING_VALUE_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_DATE.TOP_N_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_DATE.BOTTOM_N_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_DATE.BEGIN_WITH_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_DATE.NOT_BEGIN_WITH_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_DATE.END_WITH_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_DATE.NOT_END_WITH_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_DATE.CONTAIN_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_DATE.NOT_CONTAIN_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_DATE.BELONG_STRING_VALUE_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_DATE.NOT_BELONG_STRING_VALUE_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_DATE.BELONG_DATE_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_DATE.NOT_BELONG_DATE_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_DATE.EQUAL_TO_DATE_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_DATE.NOT_EQUAL_TO_DATE_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_DATE.LESS_THAN_DATE_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_DATE.MORE_THAN_DATE_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_DATE.BELONG_WIDGET_VALUE:
-                return {
-                    parameterId: options.parameterId,
-                };
-            case BI.BICst.ANALYSIS_FILTER_DATE.DATE_GROUP_BELONG_DATE_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_DATE.DATE_GROUP_NOT_BELONG_DATE_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_DATE.DATE_GROUP_LESS_THAN_DATE_WIDGET_VALUE:
-            case BI.BICst.ANALYSIS_FILTER_DATE.DATE_GROUP_MORE_THAN_DATE_WIDGET_VALUE:
-                return {
-                    dateGroup: options.dateGroup,
-                    widgetParameterIdBean: {
-                        parameterId: options.parameterId,
-                    },
-                };
-            default:
-                // BI-118072 过滤值不要默认空对象，空对象会被后端反序列化为{type: 3}（或者其它），导致再次加载时显示不正确
-                return null;
-        }
-    },
-
-    /**
-     * sql参数优先级：初次加载时，url的sql参数优先。修改过任意控件值后，控件的sql参数优先
-     * @param {Object} widget
-     */
-    setWidgetParameter: (widget: any, templateHelper: any) => {
-        widget.parameter = {};
-        each(widget.widgetIdValueMap, (wId, valueMap: any) => {
-            each(valueMap.parameterValue, (_, item: any) => {
-                item?.values.forEach(value => {
-                    const { tableName, name, type: parameterType } = value;
-                    widget.parameter[UUID()] = {
-                        type: BI.BICst.DESIGN.PARAMETER.WIDGET_ID,
-                        widgetId: wId,
-                        tableName,
-                        name,
-                        parameterType,
-                    };
-                });
-            });
-        });
-
-        const urlParamsOfSql = {
-            ...templateHelper.getUrlParamsOfSql(),
-            ...BI.Providers.getProvider('bi.provider.widget.sql.filter').getWidegtSqlFilterParams(
-                widget.sourceWId || widget.wId,
-                templateHelper.getId()
-            ),
-        };
-        // BI-89059 url传不了null，只能是"null"。与产品沟通，这里舍弃掉"null"的场景，视为null
-        if (isNotEmptyObject(urlParamsOfSql)) {
-            each(urlParamsOfSql, (key, value: string) => {
-                widget.parameter[key] = {
-                    type: BI.BICst.DESIGN.PARAMETER.URL,
-                    value: value === 'null' ? null : value,
-                };
-            });
-        }
-    },
-    /**
-     * 构造一个组件
-     * @param {object} configuration 组件配置
-     * @param options
-     * @param {object} config 其他信息
-     * @return {object} 组件
-     */
-    _getGenerateWidget: (configuration: any, options: Obj = {}, config: Obj = {}) => {
-        const templateHelper: any = config.templateHelper;
-
-        const widget = {
-            bounds: {
-                left: 0,
-                top: 0,
-                width: 0,
-                height: 0,
-            },
-            wId: configuration.wId || UUID(),
-            name: templateHelper.isWidgetExistById(configuration.wId)
-                ? templateHelper.getWidgetHelper(configuration.wId).getPlainTextWidgetName()
-                : `__StatisticWidget__${configuration.wId}`,
-            dimensions: configuration.dimensions || {},
-            dimensionGroups: configuration.dimensionGroups || {},
-            filter: configuration.filter || {},
-            fields: configuration.fields || [],
-            tableName: configuration.tableName,
-            type: configuration.type || BI.BICst.DESIGN.WIDGET.TABLE,
-            view: configuration.view || {},
-            value: configuration.value,
-            measures: configuration.measures,
-            resultFilter: configuration.resultFilter || [],
-            page: isNull(configuration.page) ? -1 : configuration.page,
-            options,
-            config: omit(config, ['templateHelper']),
-            reportId: templateHelper.getReportId(),
-            widgetIdValueMap: configuration.widgetIdValueMap,
-            globalFilter: templateHelper.getGlobalFilter(),
-            realData: true,
-            settings: configuration.settings || {},
-            widgetParameters: configuration.widgetParameters || [],
-            sourceWId: configuration.sourceWId,
-        };
-        CalculationUtils.setWidgetParameter(widget, templateHelper);
-
-        return widget;
-    },
-
-    /**
-     * 获取过滤组件经过计算的数据
-     * @param {string} targetWId 目标组件
-     * @param {TemplateHelper} templateHelper 目标组件
-     * @return {any[]} 经过计算的组件数据
-     */
-    getControlCalculations: (targetWId: string, templateHelper: any) => {
-        const filterValues: any[] = [];
-        let tableName: string[] = [];
-        const biBusinessModelIds: string[] = [];
-        // 控件
-        each(templateHelper.getWidgets(), (id: string) => {
-            // 自己不添加自己的过滤条件
-            if (id === targetWId) {
-                return;
-            }
-
-            const widgetHelper = templateHelper.getWidgetHelper(id);
-            if (!isControlWidgetByWidgetType(widgetHelper.getWidgetType())) {
-                return;
-            }
-
-            // 不在控制范围内
-            if (!widgetHelper.isUnderControlRangeById(targetWId)) {
-                return;
-            }
-
-            const type = widgetHelper.getWidgetType();
-            const value = widgetHelper.getValue();
-            const widgetName = widgetHelper.getPlainTextWidgetName();
-            const urlParams = templateHelper.getUrlParams();
-            const hasUrlParams =
-                urlParams[widgetName] ||
-                urlParams[widgetName + BI.BICst.URL_DATE_SUFFIX.START] ||
-                urlParams[widgetName + BI.BICst.URL_DATE_SUFFIX.END];
-            if (isFilterValueNull(value) && !hasUrlParams) {
-                return;
-            }
-
-            if (
-                contains(
-                    [BI.BICst.DESIGN.WIDGET.TREE, BI.BICst.DESIGN.WIDGET.TREE_LABEL, BI.BICst.DESIGN.WIDGET.TREE_LIST],
-                    type
-                )
-            ) {
-                filterValues.push({
-                    filterType: BI.BICst.ANALYSIS_FILTER_STRING.BELONG_WIDGET_VALUE,
-                    filterValue: {
-                        widgetId: id,
-                    },
-                });
-            } else {
-                if (biSize(widgetHelper.getAllDimensions()) > 0) {
-                    let fType = '';
-                    if (!checkValueValid(type, value, hasUrlParams)) {
-                        return;
-                    }
-                    let filter = null;
-                    switch (type) {
-                        case BI.BICst.DESIGN.WIDGET.STRING:
-                        case BI.BICst.DESIGN.WIDGET.STRING_LIST:
-                        case BI.BICst.DESIGN.WIDGET.STRING_GROUP:
-                            fType = BI.BICst.ANALYSIS_FILTER_STRING.BELONG_WIDGET_VALUE;
-                            filter = {
-                                filterType: fType,
-                                filterValue: {
-                                    widgetId: id,
-                                },
-                            };
-                            break;
-                        case BI.BICst.DESIGN.WIDGET.SINGLE_SLIDER:
-                        case BI.BICst.DESIGN.WIDGET.INTERVAL_SLIDER:
-                        case BI.BICst.DESIGN.WIDGET.NUMBER:
-                        case BI.BICst.DESIGN.WIDGET.NUMBER_DROP_DOWN:
-                            fType = BI.BICst.ANALYSIS_FILTER_NUMBER.BELONG_WIDGET_VALUE;
-                            filter = {
-                                filterType: fType,
-                                filterValue: {
-                                    widgetId: id,
-                                },
-                            };
-                            break;
-                        case BI.BICst.DESIGN.WIDGET.DATE_INTERVAL:
-                        case BI.BICst.DESIGN.WIDGET.YEAR_MONTH_INTERVAL:
-                        case BI.BICst.DESIGN.WIDGET.YEAR:
-                        case BI.BICst.DESIGN.WIDGET.MONTH:
-                        case BI.BICst.DESIGN.WIDGET.QUARTER:
-                        case BI.BICst.DESIGN.WIDGET.DATE:
-                        case BI.BICst.DESIGN.WIDGET.DATE_PANE:
-                        case BI.BICst.DESIGN.WIDGET.TIME_GROUP:
-                            fType = BI.BICst.ANALYSIS_FILTER_DATE.BELONG_WIDGET_VALUE;
-                            filter = {
-                                filterType: fType,
-                                filterValue: {
-                                    widgetId: id,
-                                },
-                            };
-                            break;
-                        default:
-                            break;
-                    }
-                    isNotNull(filter) && filterValues.push(filter);
-                }
-            }
-
-            if (type === BI.BICst.DESIGN.WIDGET.GENERAL_QUERY) {
-                if (isNotNull(parseFilter(value, templateHelper))) {
-                    filterValues.push(value);
-                    // 只取和当前组件内表有关联关系的表，先前端处理 后期考虑复合过滤改为和其它控件一致的过滤结构
-                    const poolHelper = templateHelper.getPoolHelper();
-                    const targetWidgetTableName = templateHelper.getWidgetHelper(targetWId)?.getWidgetTableName();
-                    if (isNotEmptyArray(targetWidgetTableName)) {
-                        tableName = widgetHelper
-                            .getWidgetTableName()
-                            .filter(
-                                tableName =>
-                                    poolHelper.isTableConfExist(tableName) &&
-                                    (targetWidgetTableName.includes(tableName) ||
-                                        poolHelper.isTablesRelated([targetWidgetTableName[0], tableName]))
-                            );
-                    }
-                }
-            }
-        });
-
-        return { filterValues, tableName, biBusinessModelIds };
-    },
-    /**
-     * 补充使用到的待分析区域字段配置
-     */
-    getWidgetCalculationMeasures: (widgetHelper: any) => {
-        const templateHelper = widgetHelper.getTemplateHelper();
-        let generalQueryUsedFieldIds: string[] = [];
-        // 获取复合过滤所使用的到的measures
-        // 复合过滤内的字段信息和目标组件放一起，不放在 widgetIdValueMap
-        const generaQuery = find(
-            templateHelper.getWidgets(),
-            (_wId, widget) => widget.type === BI.BICst.DESIGN.WIDGET.GENERAL_QUERY
-        );
-        if (isNotNull(generaQuery)) {
-            const generaQueryWidgetHelper = templateHelper.getWidgetHelper(generaQuery.wId);
-            generalQueryUsedFieldIds = generaQueryWidgetHelper.getAllUsedRelatedFieldIds();
-        }
-
-        const measuresMap: KeyMap<any> = {};
-        // 获取所有使用到的字段Id
-        const usedIds = generalQueryUsedFieldIds.concat(widgetHelper.getAllUsedRelatedFieldIds());
-
-        const setValidMeasure = (ids: string[]) => {
-            const measureHelper = widgetHelper.getMeasureHelper();
-            const isControl = widgetHelper.isControl();
-            ids.forEach(fieldId => {
-                if (has(measuresMap, fieldId)) {
-                    return;
-                }
-
-                const measure = measureHelper.getMeasure(fieldId);
-                if (isNotNull(measure) && measure.measureType !== MeasureType.PARAMETER) {
-                    // 控件过滤掉非新增字段
-                    if (isControl && ![MeasureType.BUSINESS_MODEL, MeasureType.NEW].includes(measure.measureType)) {
-                        return;
-                    }
-                    measuresMap[fieldId] = deepClone(measure);
-                }
-            });
-        };
-        setValidMeasure(usedIds);
-
-        each(widgetHelper.getWidgetMeasures(), (_, widgetMeasure: any) => {
-            const { id, detailFilter, group, detailFilterUsedFieldIds } = widgetMeasure;
-            if (usedIds.includes(id)) {
-                measuresMap[id] = {
-                    ...measuresMap[id],
-                    id,
-                    detailFilter,
-                    group: deepClone(group),
-                };
-                detailFilterUsedFieldIds && setValidMeasure(detailFilterUsedFieldIds);
-            }
-        });
-
-        const allTableFields = templateHelper.getPoolHelper().getAllTableFields();
-
-        return map(measuresMap, (mId: string, measure) => {
-            const mType = measure.type;
-            let realType = mType;
-
-            // jimmy todo: 初始化校验好类型
-            some(allTableFields, (_, originField) => {
-                const originFieldId = originField.id;
-                const originFieldType = originField.type;
-                if (mId === originFieldId) {
-                    // widgetMeasure 的 type 去掉了
-                    realType = realType ?? originFieldType;
-                    if (calcOriginalFieldType(mType) !== originFieldType) {
-                        realType = originFieldType;
-                    }
-
-                    return true;
-                }
-                // 复制的字段type改变
-                if (measure.source === originFieldId) {
-                    if (
-                        calcOriginalFieldType(mType) !== calcOriginalFieldType(originFieldType) &&
-                        !isCalculateFieldByFieldType(mType)
-                    ) {
-                        realType = originFieldType;
-                    }
-
-                    return true;
-                }
-            });
-
-            return {
-                ...measure,
-                type: realType,
-            };
-        });
-    },
-    /**
-     * 以当前模板环境构造一个widgetMap
-     * @private
-     * @return {object} 构造的WidgetMap
-     */
-    createWidgetIdValueMap: (templateHelper: any) => {
-        const widgetIdValueMap: KeyMap<any> = {};
-
-        each(templateHelper.getWidgets(), (wId: string) => {
-            const widgetHelper = templateHelper.getWidgetHelper(wId);
-            const type = widgetHelper.getWidgetType();
-            if (isControlWidgetByWidgetType(type) && type !== BI.BICst.DESIGN.WIDGET.GENERAL_QUERY) {
-                const widgetValue = widgetHelper.getResultWidgetValue();
-                if (contains([BI.BICst.DESIGN.WIDGET.DATE_INTERVAL, BI.BICst.DESIGN.WIDGET.YEAR_MONTH_INTERVAL], type)) {
-                    widgetIdValueMap[`${wId}_start`] = {
-                        type,
-                        value: {
-                            start: widgetValue.start,
-                        },
-                    };
-                    widgetIdValueMap[`${wId}_end`] = {
-                        type,
-                        value: {
-                            end: widgetValue.end,
-                        },
-                    };
-                }
-                // 只有带参数控件才需加filter
-                const extraConfig: Obj = {};
-                const widget = Fix.toJSON(widgetHelper.getWidget());
-                if (widget.useParameter || widget.useWidgetParameter) {
-                    const filterValues = CalculationUtils.getControlCalculations(wId, templateHelper).filterValues;
-                    extraConfig.filter = {
-                        filterType: BI.BICst.ANALYSIS_FILTER_TYPE.AND,
-                        filterValue: filterValues,
-                    };
-                }
-
-                const adjustedWidget = CalculationUtils.adjustWidgetData(
-                    {
-                        ...widget,
-                        ...extraConfig,
-                        measures: CalculationUtils.getWidgetCalculationMeasures(widgetHelper),
-                        value: widgetValue,
-                    },
-                    templateHelper
-                );
-                delete adjustedWidget.queryInfo.globalFilter;
-                widgetIdValueMap[wId] = adjustedWidget;
-            }
-        });
-
-        return widgetIdValueMap;
-    },
-    getControlWidgetDataByWidgetConfig: (
-        controlWidget: any,
-        success: any,
-        options: Obj,
-        config: Obj,
-        templateHelper: any
-    ) => {
-        const { filterValues, tableName } = CalculationUtils.getControlCalculations(controlWidget.wId, templateHelper);
-
-        const widgetConfig: {
-            widgetIdValueMap: Obj;
-            filter: Obj;
-            tableName: string[];
-        } = {
-            ...controlWidget,
-            tableName: uniq(controlWidget.tableName.concat(tableName)),
-            filter: {
-                filterType: BI.BICst.ANALYSIS_FILTER_TYPE.AND,
-                filterValue: filterValues,
-            },
-            widgetIdValueMap: {},
-        };
-
-        each(templateHelper.getWidgets(), (wId: string) => {
-            const type = templateHelper.getWidgetHelper(wId).getWidgetType();
-            if (isControlWidgetByWidgetType(type) && type !== BI.BICst.DESIGN.WIDGET.GENERAL_QUERY) {
-                widgetConfig.widgetIdValueMap[wId] = deepClone(templateHelper.getWidgetHelper(wId).getWidget());
-            }
-        });
-
-        CalculationUtils.getWidgetDataByWidgetInfo(widgetConfig, success, options, extend({ templateHelper }, config));
-    },
-    /**
-     * 构造一个组件并获取展示信息
-     * @param {object} configuration 组件配置
-     * @param {function} callback
-     * @param {object} options 请求附带数据
-     * @param {object} config 其他信息
-     */
-    getWidgetDataByWidgetInfo: (configuration: any, callback: Function, options: Obj, config?: Obj) => {
-        if (isNull(configuration.tableName)) {
-            return;
-        }
-        const templateHelper = config?.templateHelper;
-
-        const data = CalculationUtils._getGenerateWidget(
-            {
-                ...configuration,
-                widgetIdValueMap: CalculationUtils.createWidgetIdValueMap(templateHelper),
-            },
-            options,
-            config
-        );
-        const wId = configuration.wId;
-
-        if (options?.textOptions?.keywords || options?.treeOptions?.keyword) {
-            templateHelper.setRequestSource(wId, 'widget/data');
-        }
-
-        const source = templateHelper.getRequestSource(wId);
-        getWidgetData(data, {
-            templateHelper,
-            source,
-            needReqTableCache: config?.needReqTableCache,
-        })
-            .then(res => {
-                callback(res);
-                templateHelper.deleteRequestSource(wId);
-            })
-            .catch(() => {});
-    },
-})
+// export const CalculationUtils = mergeUtils({
+//     /**
+//      * 根据维度信息获取维度的所有值(自定义排序)
+//      * @param {string} tableName 表名
+//      * @param {object} dimension 维度信息
+//      * @param {object} opt 维度信息
+//      */
+//     getDimensionDataByDimension: (
+//         tableNames: string[],
+//         dimension: any,
+//         opt: {
+//             templateHelper: any;
+//             isModelField?: boolean;
+//         }
+//     ) => {
+//         // 这里用templateHelper，添加控件，弹出控件面板，还没确认添加，templateHelper里没widgetHelper
+//         const { templateHelper, isModelField = false } = opt;
+//         const measureHelper = templateHelper.getMeasurePoolHelper().getMeasureHelper();
+//         const reportId = templateHelper.getReportId();
+//         const engineType = isModelField
+//             ? templateHelper.getPoolHelper().getEngineTypeByTableName(tableNames[0])
+//             : templateHelper.getPoolHelper().getEngineTypeByTableName(tableNames[0]);
+//         const fieldIds: string[] = BI.uniq(BI.concat([dimension.fieldId], dimension?.sort?.targetFieldId || []));
+//
+//         const measures = BI.uniqBy(
+//             fieldIds.reduce<any[]>(
+//                 (result, fieldId) => result.concat(measureHelper.getRelationMeasures(fieldId)),
+//                 []
+//             ),
+//             'id'
+//         ).filter(measure => measure.measureType !== MeasureType.PARAMETER);
+//
+//         const view: any = {};
+//         view[BI.BICst.REGION.DIMENSION1] = [dimension.id];
+//         view[BI.BICst.REGION.TARGET1] = [];
+//
+//         const dimensions: KeyMap<any> = {};
+//         dimensions[dimension.id] = dimension;
+//
+//         const widget = {
+//             dimensions,
+//             type: BI.BICst.DESIGN.WIDGET.TABLE,
+//             view,
+//             wId: BI.UUID(),
+//             tableName: isModelField ? [] : tableNames,
+//             measures,
+//             page: 0,
+//             reportId,
+//             realData: true,
+//             settings: {
+//                 tableStyle: {
+//                     rowCounts: 100,
+//                 },
+//             },
+//             widgetParameters: measureHelper.getWidgetParameters(),
+//         };
+//
+//         return getWidgetData(widget, {
+//             templateHelper,
+//             engineType,
+//         }).then(res => BI.first(res.data.items).children);
+//     },
+//     getWidgetDataMeasureTables: (
+//         measures: any[],
+//         dimensions: KeyMap<any>,
+//         measurePoolHelper: any
+//     ) => {
+//         const value: KeyMap<Obj> = {};
+//         BI.each(measures, (_, measure) => {
+//             const { id, measureType } = measure;
+//             if (measureType === MeasureType.PARAMETER) {
+//                 return;
+//             }
+//             const tables = measurePoolHelper.getMeasureHelper().isBusinessModelMeasureById(id)
+//                 ? []
+//                 : measurePoolHelper.getTableNamesByFieldId(id);
+//             const engineType = measurePoolHelper.getEngineTypeByFieldId(id);
+//             const measureId = measurePoolHelper.getMeasureHelper().getMeasureId(id);
+//
+//             value[id] = {
+//                 id,
+//                 measureId,
+//                 tables,
+//                 engineType,
+//             };
+//         });
+//         const targetNameDimension = BI.find(dimensions, (_, dimension: any) => isTargetNameField(dimension.fieldId));
+//         if (targetNameDimension) {
+//             value[targetNameDimension.fieldId] = {
+//                 tables: [],
+//                 engineType: measurePoolHelper.getEngineTypeByFieldId(targetNameDimension.fieldId),
+//             };
+//         }
+//
+//         return value;
+//     },
+//     adjustWidgetData: (widget: any, templateHelper: any, limit?: any) => {
+//         const queryInfoKeys = [
+//             'queryId',
+//             'title',
+//             'widgetIdValueMap',
+//             'linkageSetting',
+//             'linkageWidgets',
+//             'linkages',
+//             'jump',
+//             'parameter',
+//             'clicked',
+//             'bounds',
+//             'widgetId',
+//             'reportWidgetId',
+//             'measureTables',
+//             'usedBIBusinessModels',
+//             'globalFilter',
+//         ];
+//
+//         const deleteKeys = [
+//             'reportName',
+//             'userId',
+//             'userName',
+//             'sessionId',
+//             'reportId',
+//             'globalFilter',
+//             'parameter',
+//             'linkage',
+//             'realWidgetId',
+//             'sourceName',
+//         ];
+//
+//         const queryInfo: KeyMap<any> = {
+//             userId: CommonUtils.getCurrentUserId(),
+//             userName: CommonUtils.getCurrentUsername(),
+//             sessionId: templateHelper.getSessionId(),
+//             subjectId: templateHelper.getSubjectId(),
+//             globalFilter: BI.isEmptyObject(templateHelper.getGlobalFilter()) ? null : templateHelper.getGlobalFilter(),
+//         };
+//
+//         if (templateHelper.isDoc()) {
+//             queryInfo.docName = templateHelper.getDocName();
+//             queryInfo.docId = templateHelper.getDocId();
+//         } else if (templateHelper.isReport()) {
+//             queryInfo.reportName = templateHelper.getName();
+//             queryInfo.reportId = templateHelper.getReportId();
+//         }
+//
+//         queryInfoKeys.forEach(key => {
+//             let value: any;
+//             switch (key) {
+//                 case 'linkages':
+//                     value = widget.linkage;
+//                     break;
+//                 case 'linkageWidgets':
+//                     value = widget.linkageWidgets;
+//                     break;
+//                 case 'parameter':
+//                     value = widget.parameter;
+//                     break;
+//                 case 'title':
+//                     value = getPlainTextWidgetNameByName(templateHelper.getWidgetsDisplayName()[widget.wId]);
+//                     break;
+//                 case 'reportWidgetId':
+//                     value = templateHelper.isReport() ? widget.wId : undefined;
+//                     break;
+//                 case 'widgetId':
+//                     value = widget.realWidgetId;
+//                     break;
+//                 case 'measureTables': {
+//                     const measurePoolHelper = templateHelper.getMeasurePoolHelper();
+//                     value = CalculationUtils.getWidgetDataMeasureTables(
+//                         widget.measures,
+//                         widget.dimensions,
+//                         measurePoolHelper
+//                     );
+//                     break;
+//                 }
+//                 case 'usedBIBusinessModels': {
+//                     value = {};
+//                     const measurePoolHelper = templateHelper.getMeasurePoolHelper();
+//
+//                     const dealMeasure = (id: string) => {
+//                         const measureValue = measurePoolHelper.getMeasureHelper().getMeasure(id);
+//                         // 计算字段,复制的字段走measureTables
+//                         if (
+//                             measureValue &&
+//                             !measureValue.targetIds &&
+//                             (measureValue.measureType === MeasureType.BUSINESS_MODEL ||
+//                                 measurePoolHelper.getMeasureHelper().isBusinessModelMeasureById(id))
+//                         ) {
+//                             const businessModelIds = measurePoolHelper.getMeasureBusinessModelIdsByFieldId(id) || [];
+//                             const engineType = measurePoolHelper.getMeasureHelper().getEngineType(id);
+//
+//                             businessModelIds.forEach(modelId => {
+//                                 value[modelId] = value[modelId] || {
+//                                     id: modelId,
+//                                     fields: [],
+//                                     engineType,
+//                                 };
+//                                 if (!value[modelId].fields.find(field => field.id === measureValue.id)) {
+//                                     value[modelId].fields.push({ ...measureValue });
+//                                 }
+//                             });
+//                         }
+//                     };
+//
+//                     BI.each(widget.measures, (_, measure) => {
+//                         const { id, source } = measure;
+//                         dealMeasure(source || id);
+//                     });
+//
+//                     const linkageSetting = widget.queryInfo?.linkageSetting || widget.linkageSetting;
+//                     if (linkageSetting) {
+//                         BI.each(linkageSetting, (wId: string, setting) => {
+//                             if (
+//                                 BI.isNull(setting.enable) ||
+//                                 setting.enable ||
+//                                 BI.has(widget.queryInfo?.linkageWidgets, wId)
+//                             ) {
+//                                 setting.depSetting?.dep.forEach(({ from, to }: { from: string; to: string }) => {
+//                                     dealMeasure(from);
+//                                     dealMeasure(to);
+//                                 });
+//                             }
+//                         });
+//                     }
+//
+//                     break;
+//                 }
+//                 case 'globalFilter': {
+//                     const jump = BI.get(queryInfo, 'globalFilter.linkedWidget.jump');
+//                     if (BI.isNotEmptyArray(jump)) {
+//                         const jumpTargetFieldIds: string[] = [];
+//                         jump.forEach((jumpDetail: { sourceTargetFields: Obj[] }) => {
+//                             jumpTargetFieldIds.push(
+//                                 ...map<Obj[], string>(jumpDetail.sourceTargetFields, 'targetFieldId')
+//                             );
+//                         });
+//                         queryInfo.usedBIBusinessModels = queryInfo.usedBIBusinessModels || {};
+//                         const usedBIBusinessModels = queryInfo.usedBIBusinessModels;
+//                         const measurePoolHelper = templateHelper.getMeasurePoolHelper();
+//                         BI.each(jumpTargetFieldIds, (_, fieldId) => {
+//                             if (measurePoolHelper.getMeasureHelper().isBusinessModelMeasureById(fieldId)) {
+//                                 const field = measurePoolHelper.getFieldById(fieldId);
+//                                 const modelId = measurePoolHelper.getMeasureBusinessModelIdsByFieldId(fieldId)[0];
+//                                 if (
+//                                     usedBIBusinessModels[modelId] &&
+//                                     !usedBIBusinessModels[modelId].fields.some(id => id === fieldId)
+//                                 ) {
+//                                     usedBIBusinessModels[modelId].fields.push(field);
+//                                 }
+//                             }
+//                         });
+//                     }
+//                     break;
+//                 }
+//                 default:
+//                     value = widget[key];
+//             }
+//             if (!BI.isEmpty(value)) {
+//                 queryInfo[key] = value;
+//             }
+//         });
+//
+//         widget.queryInfo = {
+//             ...widget.queryInfo,
+//             ...queryInfo,
+//             previewCalLimit: limit ?? templateHelper.getPreviewLimit(),
+//         };
+//
+//         return BI.omit(widget, queryInfoKeys.concat(deleteKeys)) as any;
+//     },
+//     /**
+//      * 获取默认过滤值
+//      * @param filterType
+//      * @param options
+//      * @return {*}
+//      */
+//     getDefaultFilterValue: (filterType: number, options: Obj = {}) => {
+//         switch (filterType) {
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.BELONG_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.NOT_BELONG_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_TYPE.FORMULA:
+//                 return {
+//                     min: '',
+//                     max: '',
+//                     closeMin: true,
+//                     closeMax: false,
+//                 };
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.LARGE:
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.SMALL:
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.LARGE_OR_EQUAL:
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.SMALL_OR_EQUAL:
+//                 return {
+//                     type: BI.BICst.ANALYSIS_FILTER_NUMBER_VALUE.SETTLED,
+//                     value: '',
+//                 };
+//             case BI.BICst.ANALYSIS_FILTER_STRING.BELONG_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_STRING.NOT_BELONG_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.BELONG_STRING_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.NOT_BELONG_STRING_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.BELONG_STRING_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.NOT_BELONG_STRING_VALUE:
+//                 return {
+//                     type: BI.Selection.Multi,
+//                     value: [],
+//                 };
+//             case BI.BICst.ANALYSIS_FILTER_STRING.CONTAIN:
+//             case BI.BICst.ANALYSIS_FILTER_STRING.NOT_CONTAIN:
+//             case BI.BICst.ANALYSIS_FILTER_STRING.BEGIN_WITH:
+//             case BI.BICst.ANALYSIS_FILTER_STRING.NOT_BEGIN_WITH:
+//             case BI.BICst.ANALYSIS_FILTER_STRING.END_WITH:
+//             case BI.BICst.ANALYSIS_FILTER_STRING.NOT_END_WITH:
+//             case BI.BICst.ANALYSIS_FILTER_STRING.TOP_N:
+//             case BI.BICst.ANALYSIS_FILTER_STRING.BOTTOM_N:
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.EQUAL_TO:
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.NOT_EQUAL_TO:
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.TOP_N:
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.BOTTOM_N:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.TOP_N:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.BOTTOM_N:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.CONTAIN:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.NOT_CONTAIN:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.BEGIN_WITH:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.NOT_BEGIN_WITH:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.END_WITH:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.NOT_END_WITH:
+//                 return '';
+//             case BI.BICst.ANALYSIS_FILTER_STRING.IS_NULL:
+//             case BI.BICst.ANALYSIS_FILTER_STRING.NOT_NULL:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.IS_NULL:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.NOT_NULL:
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.IS_NULL:
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.NOT_NULL:
+//                 return [];
+//             case BI.BICst.ANALYSIS_FILTER_STRING.CONTAIN_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_STRING.NOT_CONTAIN_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_STRING.BEGIN_WITH_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_STRING.END_WITH_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_STRING.NOT_BEGIN_WITH_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_STRING.NOT_END_WITH_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_STRING.TOP_N_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_STRING.BOTTOM_N_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_STRING.BELONG_STRING_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_STRING.NOT_BELONG_STRING_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.BELONG_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.EQUAL_TO_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.NOT_EQUAL_TO_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.LARGE_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.SMALL_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.LARGE_OR_EQUAL_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.SMALL_OR_EQUAL_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.TOP_N_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.BOTTOM_N_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.BELONG_STRING_VALUE_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_NUMBER.NOT_BELONG_STRING_VALUE_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.TOP_N_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.BOTTOM_N_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.BEGIN_WITH_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.NOT_BEGIN_WITH_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.END_WITH_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.NOT_END_WITH_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.CONTAIN_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.NOT_CONTAIN_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.BELONG_STRING_VALUE_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.NOT_BELONG_STRING_VALUE_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.BELONG_DATE_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.NOT_BELONG_DATE_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.EQUAL_TO_DATE_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.NOT_EQUAL_TO_DATE_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.LESS_THAN_DATE_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.MORE_THAN_DATE_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.BELONG_WIDGET_VALUE:
+//                 return {
+//                     parameterId: options.parameterId,
+//                 };
+//             case BI.BICst.ANALYSIS_FILTER_DATE.DATE_GROUP_BELONG_DATE_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.DATE_GROUP_NOT_BELONG_DATE_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.DATE_GROUP_LESS_THAN_DATE_WIDGET_VALUE:
+//             case BI.BICst.ANALYSIS_FILTER_DATE.DATE_GROUP_MORE_THAN_DATE_WIDGET_VALUE:
+//                 return {
+//                     dateGroup: options.dateGroup,
+//                     widgetParameterIdBean: {
+//                         parameterId: options.parameterId,
+//                     },
+//                 };
+//             default:
+//                 // BI-118072 过滤值不要默认空对象，空对象会被后端反序列化为{type: 3}（或者其它），导致再次加载时显示不正确
+//                 return null;
+//         }
+//     },
+//
+//     /**
+//      * sql参数优先级：初次加载时，url的sql参数优先。修改过任意控件值后，控件的sql参数优先
+//      * @param {Object} widget
+//      */
+//     setWidgetParameter: (widget: any, templateHelper: any) => {
+//         widget.parameter = {};
+//         BI.each(widget.widgetIdValueMap, (wId, valueMap: any) => {
+//             BI.each(valueMap.parameterValue, (_, item: any) => {
+//                 item?.values.forEach(value => {
+//                     const { tableName, name, type: parameterType } = value;
+//                     widget.parameter[BI.UUID()] = {
+//                         type: BI.BICst.DESIGN.PARAMETER.WIDGET_ID,
+//                         widgetId: wId,
+//                         tableName,
+//                         name,
+//                         parameterType,
+//                     };
+//                 });
+//             });
+//         });
+//
+//         const urlParamsOfSql = {
+//             ...templateHelper.getUrlParamsOfSql(),
+//             ...BI.Providers.getProvider('bi.provider.widget.sql.filter').getWidegtSqlFilterParams(
+//                 widget.sourceWId || widget.wId,
+//                 templateHelper.getId()
+//             ),
+//         };
+//         // BI-89059 url传不了null，只能是"null"。与产品沟通，这里舍弃掉"null"的场景，视为null
+//         if (BI.isNotEmptyObject(urlParamsOfSql)) {
+//             BI.each(urlParamsOfSql, (key, value: string) => {
+//                 widget.parameter[key] = {
+//                     type: BI.BICst.DESIGN.PARAMETER.URL,
+//                     value: value === 'null' ? null : value,
+//                 };
+//             });
+//         }
+//     },
+//     /**
+//      * 构造一个组件
+//      * @param {object} configuration 组件配置
+//      * @param options
+//      * @param {object} config 其他信息
+//      * @return {object} 组件
+//      */
+//     _getGenerateWidget: (configuration: any, options: Obj = {}, config: Obj = {}) => {
+//         const templateHelper: any = config.templateHelper;
+//
+//         const widget = {
+//             bounds: {
+//                 left: 0,
+//                 top: 0,
+//                 width: 0,
+//                 height: 0,
+//             },
+//             wId: configuration.wId || BI.UUID(),
+//             name: templateHelper.isWidgetExistById(configuration.wId)
+//                 ? templateHelper.getWidgetHelper(configuration.wId).getPlainTextWidgetName()
+//                 : `__StatisticWidget__${configuration.wId}`,
+//             dimensions: configuration.dimensions || {},
+//             dimensionGroups: configuration.dimensionGroups || {},
+//             filter: configuration.filter || {},
+//             fields: configuration.fields || [],
+//             tableName: configuration.tableName,
+//             type: configuration.type || BI.BICst.DESIGN.WIDGET.TABLE,
+//             view: configuration.view || {},
+//             value: configuration.value,
+//             measures: configuration.measures,
+//             resultFilter: configuration.resultFilter || [],
+//             page: BI.isNull(configuration.page) ? -1 : configuration.page,
+//             options,
+//             config: BI.omit(config, ['templateHelper']),
+//             reportId: templateHelper.getReportId(),
+//             widgetIdValueMap: configuration.widgetIdValueMap,
+//             globalFilter: templateHelper.getGlobalFilter(),
+//             realData: true,
+//             settings: configuration.settings || {},
+//             widgetParameters: configuration.widgetParameters || [],
+//             sourceWId: configuration.sourceWId,
+//         };
+//         CalculationUtils.setWidgetParameter(widget, templateHelper);
+//
+//         return widget;
+//     },
+//
+//     /**
+//      * 获取过滤组件经过计算的数据
+//      * @param {string} targetWId 目标组件
+//      * @param {TemplateHelper} templateHelper 目标组件
+//      * @return {any[]} 经过计算的组件数据
+//      */
+//     getControlCalculations: (targetWId: string, templateHelper: any) => {
+//         const filterValues: any[] = [];
+//         let tableName: string[] = [];
+//         const biBusinessModelIds: string[] = [];
+//         // 控件
+//         BI.each(templateHelper.getWidgets(), (id: string) => {
+//             // 自己不添加自己的过滤条件
+//             if (id === targetWId) {
+//                 return;
+//             }
+//
+//             const widgetHelper = templateHelper.getWidgetHelper(id);
+//             if (!isControlWidgetByWidgetType(widgetHelper.getWidgetType())) {
+//                 return;
+//             }
+//
+//             // 不在控制范围内
+//             if (!widgetHelper.isUnderControlRangeById(targetWId)) {
+//                 return;
+//             }
+//
+//             const type = widgetHelper.getWidgetType();
+//             const value = widgetHelper.getValue();
+//             const widgetName = widgetHelper.getPlainTextWidgetName();
+//             const urlParams = templateHelper.getUrlParams();
+//             const hasUrlParams =
+//                 urlParams[widgetName] ||
+//                 urlParams[widgetName + BI.BICst.URL_DATE_SUFFIX.START] ||
+//                 urlParams[widgetName + BI.BICst.URL_DATE_SUFFIX.END];
+//             if (isFilterValueNull(value) && !hasUrlParams) {
+//                 return;
+//             }
+//
+//             if (
+//                 BI.contains(
+//                     [BI.BICst.DESIGN.WIDGET.TREE, BI.BICst.DESIGN.WIDGET.TREE_LABEL, BI.BICst.DESIGN.WIDGET.TREE_LIST],
+//                     type
+//                 )
+//             ) {
+//                 filterValues.push({
+//                     filterType: BI.BICst.ANALYSIS_FILTER_STRING.BELONG_WIDGET_VALUE,
+//                     filterValue: {
+//                         widgetId: id,
+//                     },
+//                 });
+//             } else {
+//                 if (BI.size(widgetHelper.getAllDimensions()) > 0) {
+//                     let fType = '';
+//                     if (!checkValueValid(type, value, hasUrlParams)) {
+//                         return;
+//                     }
+//                     let filter = null;
+//                     switch (type) {
+//                         case BI.BICst.DESIGN.WIDGET.STRING:
+//                         case BI.BICst.DESIGN.WIDGET.STRING_LIST:
+//                         case BI.BICst.DESIGN.WIDGET.STRING_GROUP:
+//                             fType = BI.BICst.ANALYSIS_FILTER_STRING.BELONG_WIDGET_VALUE;
+//                             filter = {
+//                                 filterType: fType,
+//                                 filterValue: {
+//                                     widgetId: id,
+//                                 },
+//                             };
+//                             break;
+//                         case BI.BICst.DESIGN.WIDGET.SINGLE_SLIDER:
+//                         case BI.BICst.DESIGN.WIDGET.INTERVAL_SLIDER:
+//                         case BI.BICst.DESIGN.WIDGET.NUMBER:
+//                         case BI.BICst.DESIGN.WIDGET.NUMBER_DROP_DOWN:
+//                             fType = BI.BICst.ANALYSIS_FILTER_NUMBER.BELONG_WIDGET_VALUE;
+//                             filter = {
+//                                 filterType: fType,
+//                                 filterValue: {
+//                                     widgetId: id,
+//                                 },
+//                             };
+//                             break;
+//                         case BI.BICst.DESIGN.WIDGET.DATE_INTERVAL:
+//                         case BI.BICst.DESIGN.WIDGET.YEAR_MONTH_INTERVAL:
+//                         case BI.BICst.DESIGN.WIDGET.YEAR:
+//                         case BI.BICst.DESIGN.WIDGET.MONTH:
+//                         case BI.BICst.DESIGN.WIDGET.QUARTER:
+//                         case BI.BICst.DESIGN.WIDGET.DATE:
+//                         case BI.BICst.DESIGN.WIDGET.DATE_PANE:
+//                         case BI.BICst.DESIGN.WIDGET.TIME_GROUP:
+//                             fType = BI.BICst.ANALYSIS_FILTER_DATE.BELONG_WIDGET_VALUE;
+//                             filter = {
+//                                 filterType: fType,
+//                                 filterValue: {
+//                                     widgetId: id,
+//                                 },
+//                             };
+//                             break;
+//                         default:
+//                             break;
+//                     }
+//                     BI.isNotNull(filter) && filterValues.push(filter);
+//                 }
+//             }
+//
+//             if (type === BI.BICst.DESIGN.WIDGET.GENERAL_QUERY) {
+//                 if (BI.isNotNull(parseFilter(value, templateHelper))) {
+//                     filterValues.push(value);
+//                     // 只取和当前组件内表有关联关系的表，先前端处理 后期考虑复合过滤改为和其它控件一致的过滤结构
+//                     const poolHelper = templateHelper.getPoolHelper();
+//                     const targetWidgetTableName = templateHelper.getWidgetHelper(targetWId)?.getWidgetTableName();
+//                     if (BI.isNotEmptyArray(targetWidgetTableName)) {
+//                         tableName = widgetHelper
+//                             .getWidgetTableName()
+//                             .filter(
+//                                 tableName =>
+//                                     poolHelper.isTableConfExist(tableName) &&
+//                                     (targetWidgetTableName.includes(tableName) ||
+//                                         poolHelper.isTablesRelated([targetWidgetTableName[0], tableName]))
+//                             );
+//                     }
+//                 }
+//             }
+//         });
+//
+//         return { filterValues, tableName, biBusinessModelIds };
+//     },
+//     /**
+//      * 补充使用到的待分析区域字段配置
+//      */
+//     getWidgetCalculationMeasures: (widgetHelper: any) => {
+//         const templateHelper = widgetHelper.getTemplateHelper();
+//         let generalQueryUsedFieldIds: string[] = [];
+//         // 获取复合过滤所使用的到的measures
+//         // 复合过滤内的字段信息和目标组件放一起，不放在 widgetIdValueMap
+//         const generaQuery = BI.find(
+//             templateHelper.getWidgets(),
+//             (_wId, widget) => widget.type === BI.BICst.DESIGN.WIDGET.GENERAL_QUERY
+//         );
+//         if (BI.isNotNull(generaQuery)) {
+//             const generaQueryWidgetHelper = templateHelper.getWidgetHelper(generaQuery.wId);
+//             generalQueryUsedFieldIds = generaQueryWidgetHelper.getAllUsedRelatedFieldIds();
+//         }
+//
+//         const measuresMap: KeyMap<any> = {};
+//         // 获取所有使用到的字段Id
+//         const usedIds = generalQueryUsedFieldIds.concat(widgetHelper.getAllUsedRelatedFieldIds());
+//
+//         const setValidMeasure = (ids: string[]) => {
+//             const measureHelper = widgetHelper.getMeasureHelper();
+//             const isControl = widgetHelper.isControl();
+//             ids.forEach(fieldId => {
+//                 if (BI.has(measuresMap, fieldId)) {
+//                     return;
+//                 }
+//
+//                 const measure = measureHelper.getMeasure(fieldId);
+//                 if (BI.isNotNull(measure) && measure.measureType !== MeasureType.PARAMETER) {
+//                     // 控件过滤掉非新增字段
+//                     if (isControl && ![MeasureType.BUSINESS_MODEL, MeasureType.NEW].includes(measure.measureType)) {
+//                         return;
+//                     }
+//                     measuresMap[fieldId] = BI.deepClone(measure);
+//                 }
+//             });
+//         };
+//         setValidMeasure(usedIds);
+//
+//         BI.each(widgetHelper.getWidgetMeasures(), (_, widgetMeasure: any) => {
+//             const { id, detailFilter, group, detailFilterUsedFieldIds } = widgetMeasure;
+//             if (usedIds.includes(id)) {
+//                 measuresMap[id] = {
+//                     ...measuresMap[id],
+//                     id,
+//                     detailFilter,
+//                     group: BI.deepClone(group),
+//                 };
+//                 detailFilterUsedFieldIds && setValidMeasure(detailFilterUsedFieldIds);
+//             }
+//         });
+//
+//         const allTableFields = templateHelper.getPoolHelper().getAllTableFields();
+//
+//         return BI.map(measuresMap, (mId: string, measure) => {
+//             const mType = measure.type;
+//             let realType = mType;
+//
+//             // jimmy todo: 初始化校验好类型
+//             BI.some(allTableFields, (_, originField) => {
+//                 const originFieldId = originField.id;
+//                 const originFieldType = originField.type;
+//                 if (mId === originFieldId) {
+//                     // widgetMeasure 的 type 去掉了
+//                     realType = realType ?? originFieldType;
+//                     if (calcOriginalFieldType(mType) !== originFieldType) {
+//                         realType = originFieldType;
+//                     }
+//
+//                     return true;
+//                 }
+//                 // 复制的字段type改变
+//                 if (measure.source === originFieldId) {
+//                     if (
+//                         calcOriginalFieldType(mType) !== calcOriginalFieldType(originFieldType) &&
+//                         !isCalculateFieldByFieldType(mType)
+//                     ) {
+//                         realType = originFieldType;
+//                     }
+//
+//                     return true;
+//                 }
+//             });
+//
+//             return {
+//                 ...measure,
+//                 type: realType,
+//             };
+//         });
+//     },
+//     /**
+//      * 以当前模板环境构造一个widgetMap
+//      * @private
+//      * @return {object} 构造的WidgetMap
+//      */
+//     createWidgetIdValueMap: (templateHelper: any) => {
+//         const widgetIdValueMap: KeyMap<any> = {};
+//
+//         BI.each(templateHelper.getWidgets(), (wId: string) => {
+//             const widgetHelper = templateHelper.getWidgetHelper(wId);
+//             const type = widgetHelper.getWidgetType();
+//             if (isControlWidgetByWidgetType(type) && type !== BI.BICst.DESIGN.WIDGET.GENERAL_QUERY) {
+//                 const widgetValue = widgetHelper.getResultWidgetValue();
+//                 if (BI.contains([BI.BICst.DESIGN.WIDGET.DATE_INTERVAL, BI.BICst.DESIGN.WIDGET.YEAR_MONTH_INTERVAL], type)) {
+//                     widgetIdValueMap[`${wId}_start`] = {
+//                         type,
+//                         value: {
+//                             start: widgetValue.start,
+//                         },
+//                     };
+//                     widgetIdValueMap[`${wId}_end`] = {
+//                         type,
+//                         value: {
+//                             end: widgetValue.end,
+//                         },
+//                     };
+//                 }
+//                 // 只有带参数控件才需加filter
+//                 const extraConfig: Obj = {};
+//                 const widget = Fix.toJSON(widgetHelper.getWidget());
+//                 if (widget.useParameter || widget.useWidgetParameter) {
+//                     const filterValues = CalculationUtils.getControlCalculations(wId, templateHelper).filterValues;
+//                     extraConfig.filter = {
+//                         filterType: BI.BICst.ANALYSIS_FILTER_TYPE.AND,
+//                         filterValue: filterValues,
+//                     };
+//                 }
+//
+//                 const adjustedWidget = CalculationUtils.adjustWidgetData(
+//                     {
+//                         ...widget,
+//                         ...extraConfig,
+//                         measures: CalculationUtils.getWidgetCalculationMeasures(widgetHelper),
+//                         value: widgetValue,
+//                     },
+//                     templateHelper
+//                 );
+//                 delete adjustedWidget.queryInfo.globalFilter;
+//                 widgetIdValueMap[wId] = adjustedWidget;
+//             }
+//         });
+//
+//         return widgetIdValueMap;
+//     },
+//     getControlWidgetDataByWidgetConfig: (
+//         controlWidget: any,
+//         success: any,
+//         options: Obj,
+//         config: Obj,
+//         templateHelper: any
+//     ) => {
+//         const { filterValues, tableName } = CalculationUtils.getControlCalculations(controlWidget.wId, templateHelper);
+//
+//         const widgetConfig: {
+//             widgetIdValueMap: Obj;
+//             filter: Obj;
+//             tableName: string[];
+//         } = {
+//             ...controlWidget,
+//             tableName: BI.uniq(controlWidget.tableName.concat(tableName)),
+//             filter: {
+//                 filterType: BI.BICst.ANALYSIS_FILTER_TYPE.AND,
+//                 filterValue: filterValues,
+//             },
+//             widgetIdValueMap: {},
+//         };
+//
+//         BI.each(templateHelper.getWidgets(), (wId: string) => {
+//             const type = templateHelper.getWidgetHelper(wId).getWidgetType();
+//             if (isControlWidgetByWidgetType(type) && type !== BI.BICst.DESIGN.WIDGET.GENERAL_QUERY) {
+//                 widgetConfig.widgetIdValueMap[wId] = BI.deepClone(templateHelper.getWidgetHelper(wId).getWidget());
+//             }
+//         });
+//
+//         CalculationUtils.getWidgetDataByWidgetInfo(widgetConfig, success, options, BI.extend({ templateHelper }, config));
+//     },
+//     /**
+//      * 构造一个组件并获取展示信息
+//      * @param {object} configuration 组件配置
+//      * @param {function} callback
+//      * @param {object} options 请求附带数据
+//      * @param {object} config 其他信息
+//      */
+//     getWidgetDataByWidgetInfo: (configuration: any, callback: Function, options: Obj, config?: Obj) => {
+//         if (BI.isNull(configuration.tableName)) {
+//             return;
+//         }
+//         const templateHelper = config?.templateHelper;
+//
+//         const data = CalculationUtils._getGenerateWidget(
+//             {
+//                 ...configuration,
+//                 widgetIdValueMap: CalculationUtils.createWidgetIdValueMap(templateHelper),
+//             },
+//             options,
+//             config
+//         );
+//         const wId = configuration.wId;
+//
+//         if (options?.textOptions?.keywords || options?.treeOptions?.keyword) {
+//             templateHelper.setRequestSource(wId, 'widget/data');
+//         }
+//
+//         const source = templateHelper.getRequestSource(wId);
+//         getWidgetData(data, {
+//             templateHelper,
+//             source,
+//             needReqTableCache: config?.needReqTableCache,
+//         })
+//             .then(res => {
+//                 callback(res);
+//                 templateHelper.deleteRequestSource(wId);
+//             })
+//             .catch(() => {});
+//     },
+// })
 
 export const Funct = {
     replaceLineBreaks(str: string, replacement: string = ' ') {
-        return isString(str) ? str.replace(/[\r\n]+/g, replacement) : str;
+        return BI.isString(str) ? str.replace(/[\r\n]+/g, replacement) : str;
     }
 }
 
@@ -2037,23 +1985,24 @@ export function createControlWidgetItemsByData(
 ) {
     let searchResult: string[] = [];
     const result: any[] = [];
-    if (isEmptyArray(keywords) || !isCustomValue) {
+    console.log('hello world11111', BI.Func.replaceLineBreaks)
+    if (BI.isEmptyArray(keywords) || !isCustomValue) {
         searchResult = valueArray;
     } else {
-        each(keywords, (_idx, keyword) => {
-            const search = Func.getSearchResult(valueArray, keyword);
+        BI.each(keywords, (_idx, keyword) => {
+            const search = BI.Func.getSearchResult(valueArray, keyword);
             searchResult = searchResult.concat(search.match, search.find);
         });
     }
-    each(searchResult, (_idx, value) => {
-        !contains(selectedValues, value) &&
+    BI.each(searchResult, (_idx, value) => {
+        !BI.contains(selectedValues, value) &&
         result.push({
-            text: Func.replaceLineBreaks(value),
+            text: BI.Func.replaceLineBreaks(value),
             value,
             title: value,
         });
     });
-
+    console.log('result', result);
     return result;
 }
 

@@ -1,10 +1,7 @@
 import './dimensionitem.less';
 import './drag.capsule.less';
 import { shortcut, store } from '../../../../core';
-import {
-    has,
-    UUID,
-} from '@fui/core';
+
 import { DimensionItemModel } from './dimensionitem.model';
 import { DimensionItemFilter } from './filter/dimensionitem.filter';
 
@@ -36,7 +33,7 @@ interface DimensionItemProps {
     },
 })
 export class DimensionItem extends BI.Widget {
-    static xtype = 'bi.component.select.control_pane.dimension_item';
+    static xtype = 'bi.custom.component.select.control_pane.dimension_item';
 
     props: DimensionItemProps = {
         baseCls: 'bi-component-select-control-pane-dimension-item region-dimension-button bi-capsule-border',
@@ -146,7 +143,7 @@ export class DimensionItem extends BI.Widget {
 
         const operator = BI.BICst.WIDGET_OPERATOR;
 
-        if (!has(this.model.dimension, 'sort')) {
+        if (!BI.has(this.model.dimension, 'sort')) {
             // 现在添加dimension时默认会添加自身的排序，所以这个判断可能不必要
             this.store.setDimensionSort({
                 type: BI.BICst.DESIGN.SORT.FILTER_ASC,
@@ -218,7 +215,7 @@ export class DimensionItem extends BI.Widget {
     }
 
     private createCustomSortPopover() {
-        const id = UUID();
+        const id = BI.UUID();
         const { dId, wId, templateHelper } = this.options;
         BI.Popovers.create(
             id,
@@ -258,7 +255,7 @@ export class DimensionItem extends BI.Widget {
 
     private createFilter() {
         const { templateHelper } = this.options;
-        const name = UUID();
+        const name = BI.UUID();
         BI.Popovers.create(
             name,
             <BI.BarPopover

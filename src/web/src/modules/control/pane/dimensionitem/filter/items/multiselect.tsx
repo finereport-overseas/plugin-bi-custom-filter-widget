@@ -1,5 +1,4 @@
 import { shortcut } from '../../../../../../core';
-import { MultiSelectInsertCombo, Widget, MultiSelectCombo, each, Selection, get, contains } from '@fui/core';
 import { CalculationUtils } from '../../../../utils';
 import { MeasureType } from '../../../../contsant';
 import { Funct } from '../../../../utils';
@@ -36,7 +35,7 @@ interface ItemValue {
 }
 
 @shortcut()
-export class FilterMultiSelect extends Widget {
+export class FilterMultiSelect extends BI.Widget {
     static xtype = 'bi.design.control.select_dimension_data_combo';
 
     static EVENT = {
@@ -53,13 +52,13 @@ export class FilterMultiSelect extends Widget {
         value: undefined,
     };
 
-    private combo: MultiSelectInsertCombo;
+    private combo: any;
 
     render() {
         const { width, height, value } = this.options;
 
         return (
-            <MultiSelectInsertCombo
+            <BI.MultiSelectInsertCombo
                 simple={true}
                 width={width}
                 height={height}
@@ -73,7 +72,7 @@ export class FilterMultiSelect extends Widget {
                 }}
                 listeners={[
                     {
-                        eventName: MultiSelectCombo.EVENT_CONFIRM,
+                        eventName: BI.MultiSelectCombo.EVENT_CONFIRM,
                         action: () => {
                             this.fireEvent(FilterMultiSelect.EVENT.CONFIRM);
                         },
@@ -131,7 +130,7 @@ export class FilterMultiSelect extends Widget {
                     return;
                 }
 
-                if (options.type === MultiSelectCombo.REQ_GET_ALL_DATA) {
+                if (options.type === BI.MultiSelectCombo.REQ_GET_ALL_DATA) {
                     callback({
                         items: this.createItemsByData(data),
                     });
@@ -139,7 +138,7 @@ export class FilterMultiSelect extends Widget {
                     return;
                 }
 
-                if (options.type === MultiSelectCombo.REQ_GET_DATA_LENGTH) {
+                if (options.type === BI.MultiSelectCombo.REQ_GET_DATA_LENGTH) {
                     callback({ count: data.value });
 
                     return;
@@ -159,9 +158,9 @@ export class FilterMultiSelect extends Widget {
 
     private createItemsByData(data: ItemData, options: Obj) {
         const result: Obj[] = [];
-        const selectedValues = get(options, ['selectedValues'], []);
-        each(data.value, (_idx, value) => {
-            if (!contains(selectedValues, value)) {
+        const selectedValues = BI.get(options, ['selectedValues'], []);
+        BI.each(data.value, (_idx, value) => {
+            if (!BI.contains(selectedValues, value)) {
                 result.push({
                     text: Funct.replaceLineBreaks(value),
                     value,
@@ -175,7 +174,7 @@ export class FilterMultiSelect extends Widget {
 
     private assertValue(v: ItemValue) {
         return {
-            type: v.type || Selection.Multi,
+            type: v.type || BI.Selection.Multi,
             value: v.value || [],
             assist: v.assist || [],
         };

@@ -1,21 +1,3 @@
-import {
-    contains,
-    deepClone,
-    each,
-    find,
-    has,
-    indexOf,
-    isEmpty,
-    isEmptyArray,
-    isEqual,
-    isNotEmptyArray,
-    isNotEmptyString,
-    isNotNull,
-    map,
-    some,
-    uniq,
-    findIndex
-} from '@fui/core';
 import { Model, model } from '../../../../core/index';
 import { CommonUtils } from '../../utils';
 import {
@@ -44,7 +26,7 @@ interface DimensionItemModelStatus {
 
 @model()
 export class DimensionItemModel extends Model {
-    static xtype = 'bi.model.component.select.control_pane.dimension_item';
+    static xtype = 'bi.custom.model.component.select.control_pane.dimension_item';
 
     state(): DimensionItemModelStatus {
         return {
@@ -78,8 +60,8 @@ export class DimensionItemModel extends Model {
         fieldNameMap: () => {
             const map: KeyMap<string> = {};
             const { templateHelper } = this.options;
-            each(this.model.fields, (_index, field) => {
-                map[field.id] = templateHelper.getMeasurePoolHelper().getFieldNameById(field.id);
+            BI.each(this.model.fields, (_index, field) => {
+                BI.map[field.id] = templateHelper.getMeasurePoolHelper().getFieldNameById(field.id);
             });
 
             return map;
@@ -129,7 +111,7 @@ export class DimensionItemModel extends Model {
 
         nameWarningText: () => {
             const getTipText = (stateText: string) => {
-                if (isNotEmptyString(this.model.sourceTableDisplayName)) {
+                if (BI.isNotEmptyString(this.model.sourceTableDisplayName)) {
                     return `${stateText}\n${BI.i18nText('BI-Design_Source_Table')}${this.model.sourceTableDisplayName}`;
                 }
 
@@ -187,7 +169,7 @@ export class DimensionItemModel extends Model {
                 case BI.BICst.DESIGN.WIDGET.STRING:
                 case BI.BICst.DESIGN.WIDGET.STRING_LIST:
                 case BI.BICst.DESIGN.WIDGET.STRING_GROUP:
-                    return indexOf(this.model.view[BI.BICst.REGION.DIMENSION1], dId) === 0;
+                    return BI.indexOf(this.model.view[BI.BICst.REGION.DIMENSION1], dId) === 0;
                 default:
                     return true;
             }
@@ -196,7 +178,7 @@ export class DimensionItemModel extends Model {
         items: () => {
             const items: Array<Obj> = [];
             if (this.model.nameValid) {
-                if (this.model.hasSortOption && isNotEmptyArray(this.model.childrenItems)) {
+                if (this.model.hasSortOption && BI.isNotEmptyArray(this.model.childrenItems)) {
                     items.push([
                         {
                             el: {
@@ -207,7 +189,7 @@ export class DimensionItemModel extends Model {
                                 warningTitle: BI.i18nText('BI-Design_Setting_Not_Enabled_For_Not_First_Field'),
                                 iconCls1: 'dot-e-font',
                             },
-                            children: map(this.model.childrenItems, (_index, childItem: ChildrenItem) => {
+                            children: BI.map(this.model.childrenItems, (_index, childItem: ChildrenItem) => {
                                 return {
                                     $value: () => `${childItem.text}_ascend`,
                                     ...childItem,
@@ -223,7 +205,7 @@ export class DimensionItemModel extends Model {
                                 warningTitle: BI.i18nText('BI-Design_Setting_Not_Enabled_For_Not_First_Field'),
                                 iconCls1: 'dot-e-font',
                             },
-                            children: map(this.model.childrenItems, (_index, childItem: ChildrenItem) => {
+                            children: BI.map(this.model.childrenItems, (_index, childItem: ChildrenItem) => {
                                 return {
                                     $value: () => `${childItem.text}_descend`,
                                     ...childItem,
@@ -268,7 +250,7 @@ export class DimensionItemModel extends Model {
         childrenItems: () => {
             const { templateHelper } = this.options;
             const items: Array<ChildrenItem> = [];
-            each(this.model.fields, (_index, field) => {
+            BI.each(this.model.fields, (_index, field) => {
                 const text = CommonUtils.getFieldDisplayName(field);
                 const sourceTableTip = `\n${templateHelper
                     .getMeasurePoolHelper()
@@ -288,7 +270,7 @@ export class DimensionItemModel extends Model {
             return items;
         },
 
-        showFilter: () => (this.model.isEditable ? !isEmpty(this.model.dimension.filter) : false),
+        showFilter: () => (this.model.isEditable ? !BI.isEmpty(this.model.dimension.filter) : false),
     };
 
     actions = {
@@ -314,7 +296,7 @@ export class DimensionItemModel extends Model {
         },
 
         setDimensionSort: (sort: { details: string[]; type: number }) => {
-            if (has(this.model.dimension, 'sort')) {
+            if (BI.has(this.model.dimension, 'sort')) {
                 Fix.set(this.model.dimension, 'sort', sort);
             } else {
                 this.model.dimension.sort = sort;
@@ -322,7 +304,7 @@ export class DimensionItemModel extends Model {
         },
 
         setFilter: (filter: Obj) => {
-            if (!has(this.model.dimension, 'filter')) {
+            if (!BI.has(this.model.dimension, 'filter')) {
                 Fix.set(this.model.dimension, 'filter', filter);
             } else {
                 this.model.dimension.filter = filter;
@@ -335,7 +317,7 @@ export class DimensionItemModel extends Model {
 
             this.model.name = name;
 
-            if (isNotNull(name) && isNotEmptyString(name)) {
+            if (BI.isNotNull(name) && BI.isNotEmptyString(name)) {
                 this.model.dimensions[dId].name = name;
             }
         },
@@ -343,8 +325,8 @@ export class DimensionItemModel extends Model {
 
     private deleteDimensionByDId(did: string) {
         Fix.del(this.model.dimensions, did);
-        isEmpty(this.model.dimensions) && (this.model.value = null);
-        const index = findIndex(this.model.view[BI.BICst.REGION.DIMENSION1], (_index: number, dimensionId: string) => dimensionId === did);
+        BI.isEmpty(this.model.dimensions) && (this.model.value = null);
+        const index = BI.findIndex(this.model.view[BI.BICst.REGION.DIMENSION1], (_index: number, dimensionId: string) => dimensionId === did);
 
         if (index === -1) {
             return;
@@ -361,7 +343,7 @@ export class DimensionItemModel extends Model {
         this.createFields();
         this.checkSortAvailable(this.model.fields);
         this.updateDimensionName();
-        const fieldId = find(this.model.dimensions, (_i, dimension: Obj) => dimension.id === dId)!.fieldId;
+        const fieldId = BI.find(this.model.dimensions, (_i, dimension: Obj) => dimension.id === dId)!.fieldId;
         const tableNames = templateHelper.getMeasurePoolHelper().getTableNamesByFieldId(fieldId);
 
         const businessModelIds = templateHelper.getMeasurePoolHelper().getMeasureBusinessModelIdsByFieldId(fieldId);
@@ -396,7 +378,7 @@ export class DimensionItemModel extends Model {
         );
         const engineType = measurePoolHelper.getEngineTypeByFieldId(this.model.currentFieldId);
         const originalFields: any = poolHelper
-            .getFieldsByTableNames(uniq(relationTables))
+            .getFieldsByTableNames(BI.uniq(relationTables))
             .filter((field: any) => field.type !== BI.BICst.COLUMN.COUNTER)
             .slice();
 
@@ -406,16 +388,16 @@ export class DimensionItemModel extends Model {
             }
 
             const tableNames: string[] = measurePoolHelper.getTableNamesByFieldId(m.id);
-            if (isNotEmptyArray(tableNames)) {
+            if (BI.isNotEmptyArray(tableNames)) {
                 if (tableNames.some((tableName: string) => !relationTables.includes(tableName))) {
                     return;
                 }
                 // 跨表字段引擎不一致时不展示
-                if (isEmptyArray(tableNames) && measurePoolHelper.getEngineTypeByFieldId(m.id) !== engineType) {
+                if (BI.isEmptyArray(tableNames) && measurePoolHelper.getEngineTypeByFieldId(m.id) !== engineType) {
                     return;
                 }
-                const measure = deepClone(m);
-                const overwrite = some(originalFields, (_, oField) => {
+                const measure = BI.deepClone(m);
+                const overwrite = BI.some(originalFields, (_, oField) => {
                     if (measure.id === oField.id) {
                         // 原始字段取原始类型
                         return true;
@@ -436,8 +418,8 @@ export class DimensionItemModel extends Model {
                 originalFields.push(measure);
             }
 
-            if (isModelField && isEqual(measurePoolHelper.getMeasureBusinessModelIdsByFieldId(m.id) || [], [modelId])) {
-                const measure = deepClone(m);
+            if (isModelField && BI.isEqual(measurePoolHelper.getMeasureBusinessModelIdsByFieldId(m.id) || [], [modelId])) {
+                const measure = BI.deepClone(m);
                 measure.transferName ??= measure.name;
                 originalFields.push(measure);
             }
@@ -456,9 +438,9 @@ export class DimensionItemModel extends Model {
             return;
         }
 
-        const fIds = map(fields, 'id');
+        const fIds = BI.map(fields, 'id');
 
-        if (contains(fIds, sort.targetFieldId)) {
+        if (BI.contains(fIds, sort.targetFieldId)) {
             return;
         }
 
