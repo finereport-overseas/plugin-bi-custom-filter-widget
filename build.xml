@@ -1,24 +1,25 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <project basedir="." default="jar" name="plugin">
     <!-- JDK路径，根据自己机器上实际位置修改-->
-    <property name="jdk.home" value="C:\Users\86189\.jdks\corretto-1.8.0_442-1"/>
+    <property name="jdk.home" value="C:\Users\JFJ\.jdks\corretto-1.8.0_462"/>
     <property name="libs" value="${basedir}/lib"/>
     <property name="publicLibs" value=""/>
-    <property name="reportLibs" value="D:\Download\BI7.0_spider_jar_jdk1.8"/>
+    <!-- webroot\WEB-INF\lib，根据实际位置修改   -->
+    <property name="reportLibs" value="C:\job_fanruan\sv-plugin-dev\reportLibs"/>
     <property name="destLoc" value="."/>
     <property name="classes" value="classes"/>
     <xmlproperty file="${basedir}/plugin.xml"/>
     <property name="current-version" value="${plugin.version}"/>
-
+    <property name="compile_files" value="${basedir}/src/main/java"/>
     <!-- 插件版本-->
     <property name="plugin-version" value="${current-version}"/>
     <!-- 插件名字-->
     <property name="plugin-name" value="custom-widget"/>
-    <property name="plugin-jar" value="bi-plugin-${plugin-name}-${plugin-version}.jar"/>
+    <property name="plugin-jar" value="plugin-${plugin-name}-${plugin-version}.jar"/>
 
     <target name="prepare">
         <delete dir="${classes}"/>
-        <delete dir="bi-plugin-${plugin-name}-${plugin-version}"/>
+        <delete dir="plugin-${plugin-name}-${plugin-version}"/>
         <xmlproperty file="${basedir}/plugin.xml"/>
         <delete dir="${destLoc}/${plugin.name}"/>
     </target>
@@ -58,17 +59,21 @@
     </target>
     <target name="compile_javas">
         <echo message="编译${compile_files}下的Java文件"/>
-        <javac destdir="${classes}" includeantruntime="on" debug="true" debuglevel="lines,vars,source" optimize="on"
-               source="${source_jdk_version}"
+        <javac destdir="${classes}" debug="true" optimize="on" source="${source_jdk_version}"
                target="${target_jdk_version}"
-               fork="true" memoryMaximumSize="512m" listfiles="false" srcdir="${basedir}"
-               executable="${compile_jdk_version}/bin/javac">
-            <src path="${basedir}/src/main/java"/>
+               fork="true" memoryMaximumSize="512m" listfiles="false" srcdir="${compile_files}"
+               executable="${compile_jdk_version}/bin/javac"
+               verbose="true">
+            <src path="${compile_files}"/>
             <exclude name="**/.svn/**"/>
             <compilerarg line="-encoding UTF8 "/>
             <classpath refid="compile.classpath"/>
-            <compilerarg value="-g"/>
         </javac>
+        <!-- 下面这个task处理加密，按需注释       -->
+        <!--        <taskdef name="pretreatment" classname="com.fr.plugin.pack.PluginPretreatmentTask">-->
+        <!--            <classpath refid="compile.classpath"/>-->
+        <!--        </taskdef>-->
+        <!--        <pretreatment baseDir="${basedir}"/>-->
     </target>
 
     <target name="jar_classes">
@@ -78,9 +83,6 @@
             <fileset dir="${classes}">
                 <exclude name="**/*.java"/>
             </fileset>
-            <manifest>
-                <attribute name="Debug" value="true"/>
-            </manifest>
         </jar>
     </target>
 
@@ -92,7 +94,7 @@
             <param name="source_jdk_version" value="1.8"/>
             <param name="target_jdk_version" value="1.8"/>
             <param name="compile_jdk_version" value="${jdk.home}"/>
-            <param name="compile_files" value="${basedir}/src"/>
+            <param name="compile_files" value="${basedir}/src/main/java"/>
         </antcall>
         <echo message="compile plugin success!"/>
 
@@ -107,8 +109,8 @@
         <antcall target="zip"/>
     </target>
 
-    <target name="zip" depends="super_jar">
-        <property name="plugin-folder" value="bi-plugin-${plugin-name}-${plugin-version}"/>
+    <target name="zip">
+        <property name="plugin-folder" value="plugin-${plugin-name}-${plugin-version}"/>
         <echo message="----------zip files----------"/>
         <mkdir dir="${plugin-folder}"/>
         <copy todir="${plugin-folder}">
@@ -126,6 +128,6 @@
             <include name="${plugin-folder}/*.dll"/>
             <include name="${plugin-folder}/plugin.xml"/>
         </zip>
-        <move file="${plugin-folder}.zip" todir="${destLoc}/install"/>
+        <move file="${plugin-folder}.zip" todir="${destLoc}/${plugin.name}"/>
     </target>
 </project>

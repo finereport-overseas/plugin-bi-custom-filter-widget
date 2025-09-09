@@ -1,4 +1,4 @@
-package com.finebi.plugin;
+package com.finebi.plugin.custom.filter;
 
 import com.finebi.foundation.api.web.component.AssembleComponentFactory;
 import com.fr.decision.fun.impl.AbstractWebResourceProvider;
@@ -13,7 +13,7 @@ public class WidgetToolSubject extends AbstractWebResourceProvider {
     }
 
     @Override
-    @Focus(id = "com.finebi.plugin.WidgetToolSubject", text = "自定义过滤组件", source = Original.PLUGIN)
+    @Focus(id = "com.finebi.plugin.custom.filter.WidgetToolSubject", text = "自定义过滤组件", source = Original.PLUGIN)
     public Atom client() {
         return WidgetToolComponent.KEY;
     }

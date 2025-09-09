@@ -16,12 +16,12 @@
     ]]></change-notes>
     <extra-core>
     </extra-core>
-    <function-recorder class="com.finebi.plugin.WidgetComponent"/>
+    <function-recorder class="com.finebi.plugin.custom.filter.WidgetComponent"/>
     <extra-core>
-        <CustomWidgetProvider class="com.finebi.plugin.WidgetProvider"/>
+        <CustomWidgetProvider class="com.finebi.plugin.custom.filter.CustomFilterWidgetProvider"/>
     </extra-core>
     <extra-decision>
-        <WebResourceProvider class="com.finebi.plugin.WidgetToolSubject"/>
+        <WebResourceProvider class="com.finebi.plugin.custom.filter.WidgetToolSubject"/>
     </extra-decision>
-    <function-recorder class="com.finebi.plugin.WidgetToolComponent"/>
+    <function-recorder class="com.finebi.plugin.custom.filter.WidgetToolComponent"/>
 </plugin>

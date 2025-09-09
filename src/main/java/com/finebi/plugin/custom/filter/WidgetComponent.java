@@ -1,23 +1,21 @@
-package com.finebi.plugin;
+package com.finebi.plugin.custom.filter;
 
-import com.fr.plugin.transform.FunctionRecorder;
-import com.fr.web.struct.Component;
 import com.fr.web.struct.AssembleComponent;
-import com.fr.web.struct.category.ScriptPath;
+import com.fr.web.struct.Atom;
 import com.fr.web.struct.browser.RequestClient;
 import com.fr.web.struct.category.ParserType;
+import com.fr.web.struct.category.ScriptPath;
 import com.fr.web.struct.category.StylePath;
-import com.fr.web.struct.Atom;
+import com.fr.plugin.transform.FunctionRecorder;
 
 @FunctionRecorder
-public class WidgetToolComponent extends AssembleComponent {
+public class WidgetComponent extends AssembleComponent {
+    public static final WidgetComponent KEY = new WidgetComponent();
 
-    public static final WidgetToolComponent KEY = new WidgetToolComponent();
-
-    private WidgetToolComponent() {
-
+    private WidgetComponent() {
     }
 
+    @Override
     public Atom[] refer() {
         return new Atom[]{};
     }
@@ -31,5 +29,4 @@ public class WidgetToolComponent extends AssembleComponent {
     public StylePath style(RequestClient req) {
         return StylePath.build("/com/finebi/plugin/web/css/plugin.css", ParserType.DYNAMIC);
     }
-
 }

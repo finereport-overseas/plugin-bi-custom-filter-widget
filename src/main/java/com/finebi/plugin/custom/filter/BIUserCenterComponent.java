@@ -1,4 +1,4 @@
-package com.finebi.plugin;
+package com.finebi.plugin.custom.filter;
 
 import com.fr.web.struct.Component;
 import com.fr.web.struct.category.ScriptPath;

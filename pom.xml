@@ -4,38 +4,87 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <parent>
-        <groupId>com.finebi.project</groupId>
-        <artifactId>nuclear-maven</artifactId>
-        <version>5.0-RELEASE-SNAPSHOT</version>
-        <relativePath>../nuclear-maven/pom.xml</relativePath>
-    </parent>
     <packaging>jar</packaging>
-    <artifactId>plugin-bi-user-center</artifactId>
+    <groupId>com.finebi</groupId>
+    <artifactId>plugin-bi-custom-filter-widget</artifactId>
+    <version>1.0</version>
+
+
+    <properties>
+        <!-- BI release/6.0 -->
+        <fr-version>11.0-PERSIST-SNAPSHOT</fr-version>
+        <bi-version>7.0-RELEASE-SNAPSHOT</bi-version>
+        <!-- 与bi主线对cbb的依赖保持一致 -->
+        <cbb-version>11.0-PERSIST-SNAPSHOT</cbb-version>
+        <web-inf-bucket>${project.basedir}</web-inf-bucket>
+    </properties>
     <dependencies>
+
+        <!-- 可选，依赖本地jar -->
+<!--        <dependency>-->
+<!--            <groupId>com.example</groupId> &lt;!&ndash; 自定义组ID &ndash;&gt;-->
+<!--            <artifactId>local-classes</artifactId> &lt;!&ndash; 自定义 artifactId &ndash;&gt;-->
+<!--            <version>1.0.0</version> &lt;!&ndash; 自定义版本 &ndash;&gt;-->
+<!--            <scope>system</scope>-->
+<!--            &lt;!&ndash; 指向打包好的JAR路径（相对项目根目录） &ndash;&gt;-->
+<!--            <systemPath>C:\job_fanruan\sv-plugin-dev\reportLibs\my-local.jar</systemPath>-->
+<!--        </dependency>-->
+
         <dependency>
-            <groupId>com.finebi</groupId>
-            <artifactId>common-service</artifactId>
-            <version>5.0-RELEASE-SNAPSHOT</version>
+            <groupId>com.fr.third</groupId>
+            <artifactId>fine-third</artifactId>
+            <version>${fr-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.fr.report</groupId>
+            <artifactId>fine-report-engine</artifactId>
+            <version>${fr-version}</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
-            <groupId>com.finebi</groupId>
-            <artifactId>base-activator</artifactId>
-            <version>5.0-RELEASE-SNAPSHOT</version>
-            <scope>compile</scope>
+            <groupId>com.fr.core</groupId>
+            <artifactId>fine-core</artifactId>
+            <version>${fr-version}</version>
         </dependency>
         <dependency>
-            <groupId>com.fr.plugin.cloud</groupId>
-            <artifactId>base-metric</artifactId>
-            <version>1.0.0</version>
-            <scope>system</scope>
-            <systemPath>${basedir}/lib/base-metric-1.0.0.jar</systemPath>
+            <groupId>com.fr.cbb</groupId>
+            <artifactId>fine-cbb</artifactId>
+            <version>${cbb-version}</version>
         </dependency>
+        <dependency>
+            <groupId>com.finebi</groupId>
+            <artifactId>fine-bi-middle</artifactId>
+            <version>${bi-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.finebi</groupId>
+            <artifactId>fine-decision-bi</artifactId>
+            <version>${bi-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.finebi</groupId>
+            <artifactId>fine-bi-foundation</artifactId>
+            <version>${bi-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.jmockit</groupId>
+            <artifactId>jmockit</artifactId>
+            <version>1.35</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.1</version>
+            <scope>test</scope>
+        </dependency>
+
     </dependencies>
     <build>
         <!---如果要更改调试插件，改这里的配置就可以了-->
-        <outputDirectory>/Library/apache-tomcat-9.0.37/webapps/webroot/WEB-INF/plugins/plugin-com.finebi.plugin.usercenter-1.0.0/classes</outputDirectory>
+        <outputDirectory>
+            C:\job_fanruan\sv-plugin-dev\plugin-bi-custom-filter-widget\target\classes
+        </outputDirectory>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -47,28 +96,4 @@
             </plugin>
         </plugins>
     </build>
-    <repositories>
-        <repository>
-            <id>fanruan</id>
-            <name>fanruan</name>
-            <url>http://mvn.finedevelop.com/repository/maven-public/</url>
-            <snapshots>
-                <enabled>true</enabled>
-                <updatePolicy>always</updatePolicy>
-                <checksumPolicy>warn</checksumPolicy>
-            </snapshots>
-        </repository>
-    </repositories>
-    <pluginRepositories>
-        <pluginRepository>
-            <id>fanruan</id>
-            <name>fanruan</name>
-            <url>http://mvn.finedevelop.com/repository/maven-public/</url>
-            <snapshots>
-                <enabled>true</enabled>
-                <updatePolicy>always</updatePolicy>
-                <checksumPolicy>warn</checksumPolicy>
-            </snapshots>
-        </pluginRepository>
-    </pluginRepositories>
 </project>

@@ -1,10 +1,10 @@
-package com.finebi.plugin;
+package com.finebi.plugin.custom.filter;
 
 import com.finebi.common.context.OperationContext;
-import com.finebi.provider.api.widget.AbstractCustomWidgetProvider;
+import com.finebi.provider.api.widget.AbstractCustomFilterWidgetProvider;
 import com.fr.web.struct.AssembleComponent;
 
-public class WidgetProvider extends AbstractCustomWidgetProvider {
+public class CustomFilterWidgetProvider extends AbstractCustomFilterWidgetProvider {
     /**
      * 自定义图表名称
      */
@@ -40,6 +40,7 @@ public class WidgetProvider extends AbstractCustomWidgetProvider {
 
     /**
      * 自定义组件预览 dom，注入依赖文件和挂载节点，可以获取 context
+     *
      * @param context 上下文
      */
     @Override
@@ -52,6 +53,7 @@ public class WidgetProvider extends AbstractCustomWidgetProvider {
 
     /**
      * 自定义组件编辑 dom，不写默认取预览
+     *
      * @param context 上下文
      */
     @Override
@@ -64,10 +66,16 @@ public class WidgetProvider extends AbstractCustomWidgetProvider {
 
     /**
      * 自定义图表渲染 js、css 注入
+     *
      * @param context 上下文
      */
     @Override
     public AssembleComponent previewClient(OperationContext context) {
         return WidgetComponent.KEY;
+    }
+
+    @Override
+    public int getFilterFieldType() {
+        return 0;
     }
 }
