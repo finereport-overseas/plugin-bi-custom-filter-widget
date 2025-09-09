@@ -18,7 +18,7 @@
     </extra-core>
     <function-recorder class="com.finebi.plugin.custom.filter.WidgetComponent"/>
     <extra-core>
-        <CustomWidgetProvider class="com.finebi.plugin.custom.filter.CustomFilterWidgetProvider"/>
+        <CustomFilterWidgetProvider class="com.finebi.plugin.custom.filter.CustomFilterWidgetProvider"/>
     </extra-core>
     <extra-decision>
         <WebResourceProvider class="com.finebi.plugin.custom.filter.WidgetToolSubject"/>

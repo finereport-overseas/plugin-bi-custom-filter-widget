@@ -1,6 +1,7 @@
 package com.finebi.plugin.custom.filter;
 
 import com.finebi.common.context.OperationContext;
+import com.finebi.foundation.constant.BICommonConstants;
 import com.finebi.provider.api.widget.AbstractCustomFilterWidgetProvider;
 import com.fr.web.struct.AssembleComponent;
 
@@ -76,6 +77,6 @@ public class CustomFilterWidgetProvider extends AbstractCustomFilterWidgetProvid
 
     @Override
     public int getFilterFieldType() {
-        return 0;
+        return BICommonConstants.COLUMN.STRING;
     }
 }
