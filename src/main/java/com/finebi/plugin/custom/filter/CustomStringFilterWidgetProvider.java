@@ -5,26 +5,29 @@ import com.finebi.foundation.constant.BICommonConstants;
 import com.finebi.provider.api.widget.AbstractCustomFilterWidgetProvider;
 import com.fr.web.struct.AssembleComponent;
 
-public class CustomFilterWidgetProvider extends AbstractCustomFilterWidgetProvider {
+public class CustomStringFilterWidgetProvider extends AbstractCustomFilterWidgetProvider {
     /**
-     * 自定义图表名称
+     * The name of the custom filter widget
      */
     @Override
     public String getName() {
-        return "自定义过滤组件demo";
+        return "custom_string_filter_widget";
     }
 
     /**
-     * 自定义过滤组件类型
+     * xType of the custom filter widget used in the frontend
+     * For example:
+     * For custom text filter widget: bi.custom.string_control.single.customfilterstring
+     * For custom date range filter widget: bi.customfilterwidget.date_interval_control
+     * For custom number filter widget: bi.customfilterwidget.number_control
      */
     @Override
     public String getType() {
-        // 这里，我们使用customfilterstring代表自定义文本过滤组件，使用customfilterdate代表自定义过滤日期。
         return "bi.custom.string_control.single.customfilterstring";
     }
 
     /**
-     * 自定义图表 icon
+     * Server address of the Icon
      */
     @Override
     public String getIcon() {
@@ -32,7 +35,7 @@ public class CustomFilterWidgetProvider extends AbstractCustomFilterWidgetProvid
     }
 
     /**
-     * 自定义选项 xtype
+     * Custom options (can be empty)
      */
     @Override
     public String getCustomTool() {
@@ -40,9 +43,7 @@ public class CustomFilterWidgetProvider extends AbstractCustomFilterWidgetProvid
     }
 
     /**
-     * 自定义组件预览 dom，注入依赖文件和挂载节点，可以获取 context
-     *
-     * @param context 上下文
+     * Can be empty
      */
     @Override
     public String getPreviewPageHTML(OperationContext context) {
@@ -53,9 +54,7 @@ public class CustomFilterWidgetProvider extends AbstractCustomFilterWidgetProvid
     }
 
     /**
-     * 自定义组件编辑 dom，不写默认取预览
-     *
-     * @param context 上下文
+     * Can be empty
      */
     @Override
     public String getEditPageHTML(OperationContext context) {
@@ -65,18 +64,19 @@ public class CustomFilterWidgetProvider extends AbstractCustomFilterWidgetProvid
                 "<div id=\"container\">这是编辑</div>";
     }
 
-    /**
-     * 自定义图表渲染 js、css 注入
-     *
-     * @param context 上下文
-     */
     @Override
     public AssembleComponent previewClient(OperationContext context) {
         return WidgetComponent.KEY;
     }
 
+    /**
+     * The type of field that the filter widget applies to
+     * For custom text filter widget, use BICommonConstants.COLUMN.STRING
+     * For custom date range filter widget, use BICommonConstants.COLUMN.DATE
+     * For custom number filter widget, use BICommonConstants.COLUMN.NUMBER
+     */
     @Override
     public int getFilterFieldType() {
-        return BICommonConstants.COLUMN.STRING;
+        return BICommonConstants.COLUMN.NUMBER;
     }
 }

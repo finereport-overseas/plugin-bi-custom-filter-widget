@@ -2,7 +2,7 @@
 <plugin>
     <id>com.finebi.plugin.customFilterWidget</id>
     <main-package>com.finebi</main-package>
-    <name><![CDATA[自定义过滤组件插件]]></name>
+    <name><![CDATA[custom-filter-widget-plugin]]></name>
     <auto-update>true</auto-update>
     <active>yes</active>
     <version>1.1.7.20241227</version>
@@ -10,15 +10,15 @@
     <bi-env-version>6.0~</bi-env-version>
     <jartime>2023-05-08</jartime>
     <vendor>fanruan</vendor>
-    <description><![CDATA[自定义过滤组件11]]></description>
+    <description><![CDATA[custom-filter-widget]]></description>
     <change-notes><![CDATA[
-        自定义过滤组件插件
+        custom-filter-widget-plugin
     ]]></change-notes>
     <extra-core>
     </extra-core>
     <function-recorder class="com.finebi.plugin.custom.filter.WidgetComponent"/>
     <extra-core>
-        <CustomFilterWidgetProvider class="com.finebi.plugin.custom.filter.CustomFilterWidgetProvider"/>
+        <CustomFilterWidgetProvider class="com.finebi.plugin.custom.filter.CustomStringFilterWidgetProvider"/>
     </extra-core>
     <extra-decision>
         <WebResourceProvider class="com.finebi.plugin.custom.filter.WidgetToolSubject"/>
