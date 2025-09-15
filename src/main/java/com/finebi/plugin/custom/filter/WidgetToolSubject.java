@@ -13,7 +13,7 @@ public class WidgetToolSubject extends AbstractWebResourceProvider {
     }
 
     @Override
-    @Focus(id = "com.finebi.plugin.custom.filter.WidgetToolSubject", text = "自定义过滤组件", source = Original.PLUGIN)
+    @Focus(id = "com.finebi.plugin.custom.filter.WidgetToolSubject", text = "custom-filter-widget", source = Original.PLUGIN)
     public Atom client() {
         return WidgetToolComponent.KEY;
     }
