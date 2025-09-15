@@ -1,7 +1,7 @@
 
 import { model, Model } from '../../core';
-import { MeasureType } from "../control/contsant";
-import { isTargetNameField } from '../control/utils';
+import { MeasureType } from "../../contsant";
+import { isTargetNameField } from '../../utils';
 
 @model()
 export class ControlFilterModel extends Model {
