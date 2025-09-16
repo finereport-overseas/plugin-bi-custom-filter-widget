@@ -289,9 +289,14 @@ POST /v5/cache/controller/default/value
 
 ### Request Parameters And Response
 
-The request parameters and response structure are consistent with the existing filter year component, but the type needs to be specified as 102. This value indicates the custom date range filter component.
+The request parameters and response structure are consistent with the existing `year filter component`, but the type needs to be specified as `102`. This value indicates the custom date range filter component.
 
 ![](.\pic\EarliestLatestTime.png)
+
+`originDefaultValue`: 
+
+- `1` : Earliest time in the list.
+- `2`: Latest time in the list
 
 ![](.\pic\type.png)
 
