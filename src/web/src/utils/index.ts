@@ -1,6 +1,32 @@
 
 import axios from "axios";
-import { PreviewCalLimit, DetailDateType, controlTypes, MeasureType, BusinessModelIconConstant, TARGET_NAME_FIELD_ID, COUNT_FIELD_ID, EngineType, SortType, ItemType, FieldType, FieldState, DesignFieldConstant, WidgetConstant, TableIconConstant, PublishStatus, ModuleType, CUSTOM_FIELD_CONFIG, ControlDimensionConfConstant, TableType } from '../contsant/index';
+import { PreviewCalLimit, DetailDateType, controlTypes, MeasureType, BusinessModelIconConstant, TARGET_NAME_FIELD_ID, COUNT_FIELD_ID, EngineType, SortType, ItemType, FieldType, FieldState, DesignFieldConstant, WidgetConstant, TableIconConstant, PublishStatus, ModuleType, CUSTOM_FIELD_CONFIG, ControlDimensionConfConstant, TableType } from '../contsant';
+
+
+/**
+ * 格式化日期为"%Y-%X-%d"
+ * @param {Object} date
+ * @return {string}
+ */
+export function formatDate(date: Obj, isStart?: boolean) {
+    if (!BI.isNotNull(date)) {
+        return '';
+    }
+    if (date.type === 1) {
+        const month = date.value.month
+            ? date.value.month
+            : date.value.quarter
+                ? date.value.quarter * 3 - (isStart ? 2 : 0)
+                : isStart
+                    ? 1
+                    : 12;
+        const day = date.value.day ? date.value.day : isStart ? 1 : 31;
+
+        return `${date.value.year}-${BI.max([month, 1])}-${day}`;
+    }
+
+    return BI.print(date.value, '%Y-%X-%d');
+}
 
 /**
  * 判断过滤组件的值是否为空

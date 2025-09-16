@@ -1,8 +1,7 @@
 import { shortcut, store } from '../../core';
 import { ControlFilterModel } from './control.filter.model';
 
-import { createControlWidgetItemsByData } from '../control/utils';
-import { setCssScale, setTransformScale } from '../control/utils';
+import { createControlWidgetItemsByData, setCssScale, setTransformScale } from '../../utils';
 
 export interface ControlStringSingleProps {
     baseCls: string;
