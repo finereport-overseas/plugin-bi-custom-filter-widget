@@ -11,7 +11,7 @@ public class CustomStringFilterWidgetProvider extends AbstractCustomFilterWidget
      */
     @Override
     public String getName() {
-        return "custom_string_filter_widget";
+        return "custom_date_slider";
     }
 
     /**
@@ -23,7 +23,7 @@ public class CustomStringFilterWidgetProvider extends AbstractCustomFilterWidget
      */
     @Override
     public String getType() {
-        return "bi.custom.string_control.single.customfilterstring";
+        return "bi.customfilterwidget.date_interval_control";
     }
 
     /**
@@ -77,6 +77,6 @@ public class CustomStringFilterWidgetProvider extends AbstractCustomFilterWidget
      */
     @Override
     public int getFilterFieldType() {
-        return BICommonConstants.COLUMN.NUMBER;
+        return BICommonConstants.COLUMN.DATE;
     }
 }

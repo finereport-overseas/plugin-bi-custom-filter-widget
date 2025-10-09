@@ -21,7 +21,10 @@
         <CustomFilterWidgetProvider class="com.finebi.plugin.custom.filter.CustomStringFilterWidgetProvider"/>
     </extra-core>
     <extra-decision>
+        <!-- 用于将前端代码注册到分析主题编辑页面 -->
         <WebResourceProvider class="com.finebi.plugin.custom.filter.WidgetToolSubject"/>
+        <!-- 用于将前端代码注册到分析主题预览页面 -->
+        <WebResourceProvider class="com.finebi.plugin.custom.filter.WidgetToolPreview"/>
     </extra-decision>
     <function-recorder class="com.finebi.plugin.custom.filter.WidgetToolComponent"/>
 </plugin>
