@@ -1,6 +1,6 @@
 # BI Custom Filter Widget(Component) Plugin
 
-A FineBI plugin that provides custom filter widgets, including text filter widgets and date filter widgets for enhanced data filtering capabilities.
+A FineBI plugin that provides custom filter widgets, including text filter widgets， date filter widgets and number filter widgets for enhanced data filtering capabilities.
 
 ## Project Overview
 
@@ -29,6 +29,8 @@ This plugin extends FineBI with two custom filter components:
 - Dynamic date calculation
 - Date range constraints
 - Year-month highlighting
+
+### Number Filter Widget
 
 ## Quick Start
 
